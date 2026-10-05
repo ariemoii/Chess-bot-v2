@@ -1,3 +1,3 @@
 #include <gtest/gtest.h>
 
-TEST(BasicTets, EverythingWorks) { EXPECT_EQ(2 + 2, 4); }
+TEST(BasicTests, EverythingWorks) { EXPECT_EQ(2 + 2, 4); }
