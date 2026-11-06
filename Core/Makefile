@@ -69,6 +69,11 @@ endif
 # File sets
 # #############################################
 
+GENERATED :=
+OBJECTS :=
+
+GENERATED += $(OBJDIR)/Board.o
+OBJECTS += $(OBJDIR)/Board.o
 
 # Rules
 # #############################################
@@ -76,7 +81,7 @@ endif
 all: $(TARGET)
 	@:
 
-$(TARGET): $(OBJECTS) $(LDDEPS) | $(TARGETDIR)
+$(TARGET): $(GENERATED) $(OBJECTS) $(LDDEPS) | $(TARGETDIR)
 	$(PRELINKCMDS)
 	@echo Linking Core
 	$(SILENT) $(LINKCMD)
@@ -131,6 +136,10 @@ endif
 
 # File Rules
 # #############################################
+
+$(OBJDIR)/Board.o: Source/Board.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 
 -include $(OBJECTS:%.o=%.d)
 ifneq (,$(PCH))

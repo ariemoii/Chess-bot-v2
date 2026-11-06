@@ -10,7 +10,7 @@ workspace "New Project"
 
 OutputDir = "%{cfg.system}-%{cfg.architecture}/%{cfg.buildcfg}"
 
-group "Core"
+group "src"
 	include "Core/Build-Core.lua"
 group ""
 
