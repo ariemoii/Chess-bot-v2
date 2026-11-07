@@ -1,4 +1,5 @@
 #include "general.h"
+#include "Coord.h"
 
 #ifndef BOARD_H_INCLUDED
 #define BOARD_H_INCLUDED
