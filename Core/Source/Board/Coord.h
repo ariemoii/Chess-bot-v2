@@ -4,6 +4,7 @@
 namespace Chess
 {
 
+  // h8 = 63, a1 = 0
   // clang-format off
   enum Coord {
     a1, b1, c1, d1, e1, f1, g1, h1, //  0 ..  7

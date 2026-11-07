@@ -10,17 +10,7 @@ namespace Chess
   class Board
   {
   private:
-    u64 WHITE_KNIGHTS = 0;
-    u64 WHITE_QUEENS = 0;
-    u64 WHITE_KINGS = 0;
-    u64 WHITE_BISSHOPS = 0;
-    u64 WHITE_ROOKS = 0;
-
-    u64 BLACK_KNIGHTS = 0;
-    u64 BLACK_QUEENS = 0;
-    u64 BLACK_KINGS = 0;
-    u64 BLACK_BISSHOPS = 0;
-    u64 BLACK_ROOKS = 0;
+    u64 bitboards[Piece::NUM_PIECE] = {0};
 
   public:
     Board();
@@ -28,104 +18,73 @@ namespace Chess
 
     void addPiece(Piece piece, Coord square)
     {
-      u64 *bitboard = getCorrectBitBoard(piece);
-
-      (*bitboard) |= (1ULL << square);
+      bitboards[piece] |= (1ULL << square);
     }
 
     void removePiece(Piece piece, Coord square)
     {
-      u64 *bitboard = getCorrectBitBoard(piece);
-
-      (*bitboard) &= ~(1ULL << square);
-    }
-
-    u64 *getCorrectBitBoard(Piece piece)
-    {
-      switch (piece)
-      {
-      case Piece::WHITE_BISSHOP:
-        return &WHITE_BISSHOPS;
-      case Piece::WHITE_KNIGHT:
-        return &WHITE_KNIGHTS;
-      case Piece::WHITE_QUEEN:
-        return &WHITE_QUEENS;
-      case Piece::WHITE_KING:
-        return &WHITE_KINGS;
-      case Piece::WHITE_ROOK:
-        return &WHITE_ROOKS;
-      case Piece::BLACK_BISSHOP:
-        return &BLACK_BISSHOPS;
-      case Piece::BLACK_KING:
-        return &BLACK_KINGS;
-      case Piece::BLACK_KNIGHT:
-        return &BLACK_KNIGHTS;
-      case Piece::BLACK_QUEEN:
-        return &BLACK_QUEENS;
-      case Piece::BLACK_ROOK:
-        return &BLACK_ROOKS;
-      }
+      bitboards[piece] &= ~(1ULL << square);
     }
 
     // getters
     u64 getWhiteKnights() const
     {
-      return WHITE_KNIGHTS;
+      return bitboards[Piece::WHITE_KNIGHT];
     }
 
     u64 getWhiteBisschops() const
     {
-      return WHITE_BISSHOPS;
+      return bitboards[Piece::WHITE_BISSHOP];
     }
 
     u64 getWhiteKings() const
     {
-      return WHITE_KINGS;
+      return bitboards[Piece::WHITE_KING];
     }
 
     u64 getWhiteRooks() const
     {
-      return WHITE_ROOKS;
+      return bitboards[Piece::WHITE_ROOK];
     }
 
     u64 getWhiteQueens() const
     {
-      return WHITE_QUEENS;
+      return bitboards[Piece::WHITE_QUEEN];
     }
 
     u64 getBlackKnights() const
     {
-      return BLACK_KNIGHTS;
+      return bitboards[Piece::BLACK_KNIGHT];
     }
 
     u64 getBlackQueens() const
     {
-      return BLACK_QUEENS;
+      return bitboards[Piece::BLACK_QUEEN];
     }
 
     u64 getBlackKings() const
     {
-      return BLACK_KINGS;
+      return bitboards[Piece::BLACK_KING];
     }
 
     u64 getBlackBisschops() const
     {
-      return BLACK_BISSHOPS;
+      return bitboards[Piece::BLACK_BISSHOP];
     }
 
     u64 getBlackRooks() const
     {
-      return BLACK_ROOKS;
+      return bitboards[Piece::BLACK_ROOK];
     }
 
     u64 getWhitePieces() const
     {
-      return WHITE_KNIGHTS | WHITE_BISSHOPS | WHITE_QUEENS | WHITE_KINGS | WHITE_ROOKS;
+      return bitboards[Piece::WHITE_KNIGHT] | bitboards[Piece::WHITE_BISSHOP] | bitboards[Piece::WHITE_KING] | bitboards[Piece::WHITE_ROOK] | bitboards[Piece::WHITE_QUEEN];
     }
 
     u64 getBlackPieces() const
     {
-      return BLACK_KNIGHTS | BLACK_BISSHOPS | BLACK_QUEENS | BLACK_ROOKS | BLACK_KINGS;
+      return bitboards[Piece::BLACK_BISSHOP] | bitboards[Piece::BLACK_KING] | bitboards[Piece::BLACK_KNIGHT] | bitboards[Piece::BLACK_QUEEN] | bitboards[Piece::BLACK_ROOK];
     }
 
     u64 getAllPieces() const

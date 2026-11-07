@@ -3,7 +3,8 @@
 
 namespace Chess
 {
-  enum class Piece
+
+  enum Piece
   {
     WHITE_KNIGHT,
     WHITE_ROOK,
@@ -15,8 +16,11 @@ namespace Chess
     BLACK_ROOK,
     BLACK_KING,
     BLACK_QUEEN,
-    BLACK_BISSHOP
+    BLACK_BISSHOP,
+
+    NUM_PIECE
   };
+
 }
 
 #endif
