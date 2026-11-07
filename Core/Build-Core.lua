@@ -9,7 +9,7 @@ project "Core"
 
    includedirs
    {
-      "Source"
+      "Source",
    }
 
    targetdir ("../Binaries/" .. OutputDir .. "/%{prj.name}")
