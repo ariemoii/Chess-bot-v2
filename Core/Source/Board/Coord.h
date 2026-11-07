@@ -1,3 +1,5 @@
+#ifndef COORD_H_INCLUDED
+#define COORD_H_INCLUDED
 
 namespace Chess
 {
@@ -16,3 +18,5 @@ namespace Chess
   // clang-format on
 
 }
+
+#endif

@@ -24,6 +24,7 @@ namespace Chess
     Board();
     ~Board();
 
+    // getters
     u64 getWhiteKnights() const
     {
       return WHITE_KNIGHTS;
