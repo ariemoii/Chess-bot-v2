@@ -26,6 +26,8 @@ namespace Chess
       bitboards[piece] &= ~(1ULL << square);
     }
 
+    void printBitBoard(Piece piece);
+
     // getters
     u64 getWhiteKnights() const
     {
