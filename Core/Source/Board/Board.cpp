@@ -5,7 +5,7 @@
 Chess::Board::Board() {}
 Chess::Board::~Board() {}
 
-void Chess::Board::printBitBoard(Piece piece)
+void Chess::Board::printBitBoard(Piece piece) const
 {
   u64 bitboard = bitboards[piece];
   for (int i = 0; i < 8; i++)

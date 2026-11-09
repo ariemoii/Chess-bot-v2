@@ -11,22 +11,34 @@ namespace Chess
   {
   private:
     u64 bitboards[Piece::NUM_PIECE] = {0};
+    u64 occupancyWhite = 0;
+    u64 occupancyBlack = 0;
+    u64 allOccupancy = 0;
 
   public:
     Board();
     ~Board();
 
-    void addPiece(Piece piece, Coord square)
+    void addPiece(const Piece piece, const Coord square)
     {
-      bitboards[piece] |= (1ULL << square);
+      const u64 mask = 1ULL << square;
+      bitboards[piece] |= mask;
+      allOccupancy |= mask;
+
+      (piece < Piece::WHITE_PIECES) ? (occupancyWhite |= mask) : (occupancyBlack |= mask);
     }
 
-    void removePiece(Piece piece, Coord square)
+    void removePiece(const Piece piece, const Coord square)
     {
-      bitboards[piece] &= ~(1ULL << square);
+      const u64 mask = 1ULL << square;
+
+      bitboards[piece] &= ~mask;
+      allOccupancy &= ~mask;
+      occupancyWhite &= ~mask;
+      occupancyBlack &= ~mask;
     }
 
-    void printBitBoard(Piece piece);
+    void printBitBoard(const Piece piece) const;
 
     // getters
     u64 getWhiteKnights() const
@@ -81,17 +93,17 @@ namespace Chess
 
     u64 getWhitePieces() const
     {
-      return bitboards[Piece::WHITE_KNIGHT] | bitboards[Piece::WHITE_BISSHOP] | bitboards[Piece::WHITE_KING] | bitboards[Piece::WHITE_ROOK] | bitboards[Piece::WHITE_QUEEN];
+      return occupancyWhite;
     }
 
     u64 getBlackPieces() const
     {
-      return bitboards[Piece::BLACK_BISSHOP] | bitboards[Piece::BLACK_KING] | bitboards[Piece::BLACK_KNIGHT] | bitboards[Piece::BLACK_QUEEN] | bitboards[Piece::BLACK_ROOK];
+      return occupancyBlack;
     }
 
     u64 getAllPieces() const
     {
-      return getWhitePieces() | getBlackPieces();
+      return allOccupancy;
     }
   };
 
