@@ -11,16 +11,14 @@ namespace Chess
     WHITE_BISSHOP,
     WHITE_KING,
     WHITE_QUEEN,
+    WHITE_PAWN,
 
-    WHITE_PIECES,
-
+    BLACK_PAWN,
     BLACK_KNIGHT,
     BLACK_ROOK,
     BLACK_KING,
     BLACK_QUEEN,
     BLACK_BISSHOP,
-
-    BLACK_PIECES,
 
     NUM_PIECE
   };

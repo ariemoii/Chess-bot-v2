@@ -25,7 +25,8 @@ namespace Chess
       bitboards[piece] |= mask;
       allOccupancy |= mask;
 
-      (piece < Piece::WHITE_PIECES) ? (occupancyWhite |= mask) : (occupancyBlack |= mask);
+      const bool isBlack = piece >= Piece::BLACK_PAWN;
+      isBlack ? occupancyBlack |= mask : occupancyWhite |= mask;
     }
 
     void removePiece(const Piece piece, const Coord square)
@@ -37,6 +38,8 @@ namespace Chess
       occupancyWhite &= ~mask;
       occupancyBlack &= ~mask;
     }
+
+    void prettyPrint() const;
 
     void printBitBoard(const Piece piece) const;
 
@@ -64,6 +67,16 @@ namespace Chess
     u64 getWhiteQueens() const
     {
       return bitboards[Piece::WHITE_QUEEN];
+    }
+
+    u64 getWhitePawns() const
+    {
+      return bitboards[Piece::WHITE_PAWN];
+    }
+
+    u64 getBlackPawns() const
+    {
+      return bitboards[Piece::BLACK_PAWN];
     }
 
     u64 getBlackKnights() const
