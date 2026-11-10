@@ -1,9 +1,9 @@
+#ifndef BOARD_H_INCLUDED
+#define BOARD_H_INCLUDED
+
 #include "general.h"
 #include "Coord.h"
 #include "Piece.h"
-
-#ifndef BOARD_H_INCLUDED
-#define BOARD_H_INCLUDED
 
 namespace Chess
 {

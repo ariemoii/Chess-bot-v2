@@ -1,3 +1,6 @@
+#ifndef FENUTIL_H_INCLUDED
+#define FENUTIL_H_INCLUDED
+
 #include "Board/Piece.h"
 #include "Board/Coord.h"
 
@@ -33,3 +36,5 @@ namespace Chess
 
   PositionInfo parseFen(const std::string_view fen = getStartFen());
 }
+
+#endif
