@@ -1,10 +1,17 @@
 #ifndef MOVE_H_INCLUDED
 #define MOVE_H_INCLUDED
 
-struct Move
+#include "Board/Coord.h"
+
+namespace Chess
 {
-  int fromSquare;
-  int toSquare;
-};
+
+  struct Move
+  {
+    Coord fromSquare;
+    Coord toSquare;
+  };
+
+}
 
 #endif

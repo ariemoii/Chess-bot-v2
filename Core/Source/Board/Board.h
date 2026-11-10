@@ -2,8 +2,11 @@
 #define BOARD_H_INCLUDED
 
 #include "general.h"
-#include "Coord.h"
-#include "Piece.h"
+#include "Board/Coord.h"
+#include "Board/Piece.h"
+#include "Helpers/FenUtil.h"
+
+#include <array>
 
 namespace Chess
 {
@@ -15,9 +18,13 @@ namespace Chess
     u64 occupancyBlack = 0;
     u64 allOccupancy = 0;
 
+    std::array<Piece, 64> pieceOnSquare;
+
   public:
     Board();
     ~Board();
+
+    void parsePosition(PositionInfo position);
 
     void addPiece(const Piece piece, const Coord square)
     {
@@ -25,7 +32,7 @@ namespace Chess
       bitboards[piece] |= mask;
       allOccupancy |= mask;
 
-      const bool isBlack = piece >= Piece::BLACK_PAWN;
+      const bool isBlack = piece >= Piece::BLACK_PAWN && piece < Piece::NUM_PIECE;
       isBlack ? occupancyBlack |= mask : occupancyWhite |= mask;
     }
 
