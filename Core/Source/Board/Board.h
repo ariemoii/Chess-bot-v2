@@ -6,6 +6,7 @@
 #include "Board/Piece.h"
 #include "Helpers/FenUtil.h"
 #include "Board/Move.h"
+#include "Board/Color.h"
 
 #include <array>
 
@@ -59,84 +60,24 @@ namespace Chess
 
     // getters
 
-    std::array<Piece, 64> getPieceOnSquare() const
+    u64 getPieceBitboard(Piece piece) const
     {
-      return pieceOnSquare;
+      return bitboards[piece];
     }
 
-    u64 getWhiteKnights() const
+    u64 getColorBitboard(Color color) const
     {
-      return bitboards[Piece::WHITE_KNIGHT];
-    }
-
-    u64 getWhiteBishops() const
-    {
-      return bitboards[Piece::WHITE_BISHOP];
-    }
-
-    u64 getWhiteKings() const
-    {
-      return bitboards[Piece::WHITE_KING];
-    }
-
-    u64 getWhiteRooks() const
-    {
-      return bitboards[Piece::WHITE_ROOK];
-    }
-
-    u64 getWhiteQueens() const
-    {
-      return bitboards[Piece::WHITE_QUEEN];
-    }
-
-    u64 getWhitePawns() const
-    {
-      return bitboards[Piece::WHITE_PAWN];
-    }
-
-    u64 getBlackPawns() const
-    {
-      return bitboards[Piece::BLACK_PAWN];
-    }
-
-    u64 getBlackKnights() const
-    {
-      return bitboards[Piece::BLACK_KNIGHT];
-    }
-
-    u64 getBlackQueens() const
-    {
-      return bitboards[Piece::BLACK_QUEEN];
-    }
-
-    u64 getBlackKings() const
-    {
-      return bitboards[Piece::BLACK_KING];
-    }
-
-    u64 getBlackBischops() const
-    {
-      return bitboards[Piece::BLACK_BISHOP];
-    }
-
-    u64 getBlackRooks() const
-    {
-      return bitboards[Piece::BLACK_ROOK];
-    }
-
-    u64 getWhitePieces() const
-    {
-      return occupancyWhite;
-    }
-
-    u64 getBlackPieces() const
-    {
-      return occupancyBlack;
+      return (color == Color::BLACK ? occupancyBlack : occupancyWhite);
     }
 
     u64 getAllPieces() const
     {
       return allOccupancy;
+    }
+
+    Piece getPieceOnSquare(Coord coord)
+    {
+      return pieceOnSquare[coord];
     }
   };
 
