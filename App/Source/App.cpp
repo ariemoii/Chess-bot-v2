@@ -1,15 +1,22 @@
 #include "Helpers/FenUtil.h"
 #include "Board/Board.h"
+#include "Board/Move.h"
+#include "Board/Coord.h"
 
 #include <iostream>
 
+using namespace Chess;
+
 int main()
 {
-  Chess::PositionInfo p;
-  p = Chess::parseFen();
-  p.printInfo();
+  PositionInfo p;
+  p = parseFen();
   std::cout << '\n';
-  Chess::Board b;
+  Board b;
   b.parsePosition(p);
+  b.prettyPrint();
+
+  Move move = {Coord::a1, Coord::a5};
+  b.makeMove(move);
   b.prettyPrint();
 }

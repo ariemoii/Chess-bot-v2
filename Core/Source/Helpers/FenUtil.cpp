@@ -18,7 +18,7 @@ namespace Chess
     {
       for (int j = 0; j < 8; j++)
       {
-        int idx = i * 8 + j;
+        const int idx = i * 8 + j;
         std::cout << pieceToChar[squares[idx]] << ' ';
       }
       std::cout << '\n';
@@ -48,7 +48,7 @@ namespace Chess
         continue;
       }
 
-      int square = rank * 8 + file;
+      const int square = rank * 8 + file;
       switch (symbol)
       {
       case 'N':
@@ -58,7 +58,7 @@ namespace Chess
         pInfo.squares[square] = Piece::WHITE_ROOK;
         break;
       case 'B':
-        pInfo.squares[square] = Piece::WHITE_BISSHOP;
+        pInfo.squares[square] = Piece::WHITE_BISHOP;
         break;
       case 'K':
         pInfo.squares[square] = Piece::WHITE_KING;
@@ -76,7 +76,7 @@ namespace Chess
         pInfo.squares[square] = Piece::BLACK_ROOK;
         break;
       case 'b':
-        pInfo.squares[square] = Piece::BLACK_BISSHOP;
+        pInfo.squares[square] = Piece::BLACK_BISHOP;
         break;
       case 'k':
         pInfo.squares[square] = Piece::BLACK_KING;

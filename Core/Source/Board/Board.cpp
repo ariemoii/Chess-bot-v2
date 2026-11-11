@@ -14,7 +14,7 @@ namespace Chess
   }
   Board::~Board() {}
 
-  void Board::parsePosition(PositionInfo position)
+  void Board::parsePosition(const PositionInfo position)
   {
     pieceOnSquare = position.squares;
     for (int sq = 0; sq < pieceOnSquare.size(); sq++)
@@ -36,6 +36,17 @@ namespace Chess
     }
   }
 
+  void Board::makeMove(const Move move)
+  {
+    const Piece pieceOnFromSquare = pieceOnSquare[move.fromSquare];
+    const Piece pieceOnToSquare = pieceOnSquare[move.toSquare];
+    addPiece(pieceOnFromSquare, move.toSquare);
+    removePiece(pieceOnToSquare, move.toSquare);
+    removePiece(pieceOnFromSquare, move.fromSquare);
+    pieceOnSquare[move.fromSquare] = Piece::PIECE_NONE;
+    pieceOnSquare[move.fromSquare] = pieceOnFromSquare;
+  }
+
   void Board::prettyPrint() const
   {
     constexpr char pieceToChar[Piece::NUM_PIECE + 5] = {
@@ -48,8 +59,8 @@ namespace Chess
 
       for (int j = 0; j < 8; ++j)
       {
-        int idx = 8 * i + j;
-        u64 mask = 1ULL << idx;
+        const int idx = 8 * i + j;
+        const u64 mask = 1ULL << idx;
 
         bool foundPiece = false;
 

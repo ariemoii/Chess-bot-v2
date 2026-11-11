@@ -5,6 +5,7 @@
 #include "Board/Coord.h"
 #include "Board/Piece.h"
 #include "Helpers/FenUtil.h"
+#include "Board/Move.h"
 
 #include <array>
 
@@ -24,13 +25,17 @@ namespace Chess
     Board();
     ~Board();
 
-    void parsePosition(PositionInfo position);
+    void makeMove(const Move move);
+
+    void parsePosition(const PositionInfo position);
 
     void addPiece(const Piece piece, const Coord square)
     {
       const u64 mask = 1ULL << square;
       bitboards[piece] |= mask;
       allOccupancy |= mask;
+
+      pieceOnSquare[square] = piece;
 
       const bool isBlack = piece >= Piece::BLACK_PAWN && piece < Piece::NUM_PIECE;
       isBlack ? occupancyBlack |= mask : occupancyWhite |= mask;
@@ -39,6 +44,8 @@ namespace Chess
     void removePiece(const Piece piece, const Coord square)
     {
       const u64 mask = 1ULL << square;
+
+      pieceOnSquare[square] = Piece::PIECE_NONE;
 
       bitboards[piece] &= ~mask;
       allOccupancy &= ~mask;
@@ -51,14 +58,20 @@ namespace Chess
     void printBitBoard(const Piece piece) const;
 
     // getters
+
+    std::array<Piece, 64> getPieceOnSquare() const
+    {
+      return pieceOnSquare;
+    }
+
     u64 getWhiteKnights() const
     {
       return bitboards[Piece::WHITE_KNIGHT];
     }
 
-    u64 getWhiteBisschops() const
+    u64 getWhiteBishops() const
     {
-      return bitboards[Piece::WHITE_BISSHOP];
+      return bitboards[Piece::WHITE_BISHOP];
     }
 
     u64 getWhiteKings() const
@@ -101,9 +114,9 @@ namespace Chess
       return bitboards[Piece::BLACK_KING];
     }
 
-    u64 getBlackBisschops() const
+    u64 getBlackBischops() const
     {
-      return bitboards[Piece::BLACK_BISSHOP];
+      return bitboards[Piece::BLACK_BISHOP];
     }
 
     u64 getBlackRooks() const
