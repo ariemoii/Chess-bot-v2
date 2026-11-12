@@ -2,6 +2,7 @@
 #include "Board/Board.h"
 #include "Board/Move.h"
 #include "Board/Coord.h"
+#include "Attacks/Attacks.h"
 
 #include <iostream>
 
@@ -19,4 +20,7 @@ int main()
   Move move = {Coord::a1, Coord::a5};
   b.makeMove(move);
   b.prettyPrint();
+
+  Attacks a;
+  b.printBitBoard(Attacks::knightAttacks[Coord::a1]);
 }

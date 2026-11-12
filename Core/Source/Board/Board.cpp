@@ -26,14 +26,32 @@ namespace Chess
   void Board::printBitBoard(const Piece piece) const
   {
     const u64 bitboard = bitboards[piece];
-    for (int i = 0; i < 8; i++)
+    for (int rank = 7; rank >= 0; --rank)
     {
-      for (int j = 0; j < 8; j++)
+      for (int file = 0; file < 8; ++file)
       {
-        std::cout << (bitboard & (1ULL << (j * 8 + i)) ? "1" : "0");
+        int square = rank * 8 + file;
+        std::cout << ((bitboard & (1ULL << square)) ? "1 " : "0 ");
       }
       std::cout << '\n';
     }
+
+    std::cout << "a b c d e f g h\n";
+  }
+
+  void Board::printBitBoard(const u64 bitboard) const
+  {
+    for (int rank = 7; rank >= 0; --rank)
+    {
+      for (int file = 0; file < 8; ++file)
+      {
+        int square = rank * 8 + file;
+        std::cout << ((bitboard & (1ULL << square)) ? "1 " : "0 ");
+      }
+      std::cout << '\n';
+    }
+
+    std::cout << "a b c d e f g h\n";
   }
 
   void Board::makeMove(const Move move)
