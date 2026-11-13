@@ -7,6 +7,7 @@ namespace Chess
   u64 Attacks::pawnMovement[2][64] = {};
   u64 Attacks::knightMovement[64] = {};
   u64 Attacks::rookMovement[64] = {};
+  u64 Attacks::bishopMovement[64] = {};
 
   Attacks::Attacks() {};
   Attacks::~Attacks() {};
@@ -15,6 +16,7 @@ namespace Chess
   {
     generateKnightMovementTable();
     generateRookMovementTable();
+    generateBishopMovementTable();
   }
 
 }

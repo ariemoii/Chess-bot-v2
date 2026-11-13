@@ -19,6 +19,7 @@ namespace Chess
     static u64 generateSlidingPieceMovementSquare(const Coord square, const std::vector<int> directions);
 
     static void generateRookMovementTable();
+    static void generateBishopMovementTable();
 
   public:
     Attacks();
@@ -27,6 +28,7 @@ namespace Chess
     static u64 pawnMovement[2][64];
     static u64 knightMovement[64];
     static u64 rookMovement[64];
+    static u64 bishopMovement[64];
 
     static void initialize();
 
