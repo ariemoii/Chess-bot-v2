@@ -60,7 +60,7 @@ namespace Chess
           break;
 
         const int index = rank * 8 + file;
-        movementBoard |= (1ULL << index);
+        setBit(index, movementBoard);
       }
     }
 

@@ -3,6 +3,7 @@
 #include "Board/Move.h"
 #include "Board/Coord.h"
 #include "Attacks/Attacks.h"
+#include "Board/Color.h"
 
 #include <iostream>
 
@@ -11,5 +12,6 @@ using namespace Chess;
 int main()
 {
   Attacks::initialize();
-  Board::printBitBoard(Attacks::kingMovement[Coord::a8]);
+
+  printBitBoard(Attacks::pawnAttack[Color::WHITE][Coord::a3]);
 }

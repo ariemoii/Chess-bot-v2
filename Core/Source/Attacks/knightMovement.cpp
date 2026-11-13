@@ -15,8 +15,10 @@ namespace Chess
 
   u64 Attacks::generateKnightMovementSquare(const Coord square)
   {
-    u64 pieceBoard = (1ULL << square);
+    u64 pieceBoard = 0;
     u64 movementBoard = 0;
+
+    setBit(square, pieceBoard);
 
     movementBoard |= (pieceBoard >> 15) & ~Attacks::FILE_A;
     movementBoard |= (pieceBoard >> 17) & ~Attacks::FILE_H;

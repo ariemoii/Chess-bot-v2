@@ -57,7 +57,6 @@ namespace Chess
     void prettyPrint() const;
 
     void printBitBoard(const Piece piece) const;
-    static void printBitBoard(const u64 bitboard);
 
     // getters
 

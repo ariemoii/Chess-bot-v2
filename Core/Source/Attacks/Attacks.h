@@ -3,6 +3,7 @@
 
 #include "general.h"
 #include "Board/Coord.h"
+#include "Board/Color.h"
 
 #include <vector>
 
@@ -24,11 +25,16 @@ namespace Chess
     static void generateKingMovementTable();
     static u64 generateKingMovementSquare(const Coord square);
 
+    static void generatePawnAttackTable();
+    static u64 generatePawnAttackSquare(const Coord square, const Color color);
+    static u64 generateWhitePawnAttackSquare(const Coord square);
+    static u64 generateBlackPawnAttackSquare(const Coord square);
+
   public:
     Attacks();
     ~Attacks();
 
-    static u64 pawnMovement[2][64];
+    static u64 pawnAttack[2][64];
     static u64 knightMovement[64];
     static u64 rookMovement[64];
     static u64 bishopMovement[64];

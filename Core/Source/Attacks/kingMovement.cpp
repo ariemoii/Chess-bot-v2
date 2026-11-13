@@ -19,8 +19,10 @@ namespace Chess
 
   u64 Attacks::generateKingMovementSquare(const Coord square)
   {
-    u64 pieceBoard = (1ULL << square);
+    u64 pieceBoard = 0;
     u64 movementBoard = 0;
+
+    setBit(square, pieceBoard);
 
     movementBoard |= (pieceBoard >> 1) & ~Attacks::FILE_H;
     movementBoard |= (pieceBoard << 1) & ~Attacks::FILE_A;
@@ -33,13 +35,6 @@ namespace Chess
 
     movementBoard |= (pieceBoard >> 9) & ~Attacks::FILE_H;
     movementBoard |= (pieceBoard << 9) & ~Attacks::FILE_A;
-
-    std::cout << "Square: " << square << '\n';
-    std::cout << "Piece board:\n";
-    Board::printBitBoard(pieceBoard);
-
-    std::cout << "Movement board:\n";
-    Board::printBitBoard(movementBoard);
 
     return movementBoard;
   }
