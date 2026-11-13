@@ -1,4 +1,8 @@
 #include "Attacks/Attacks.h"
+#include "general.h"
+#include "Board/Coord.h"
+
+#include <vector>
 
 namespace Chess
 {

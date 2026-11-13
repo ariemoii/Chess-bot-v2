@@ -3,7 +3,6 @@
 
 #include "general.h"
 #include "Board/Coord.h"
-#include "Board/Piece.h"
 
 #include <vector>
 
@@ -20,6 +19,7 @@ namespace Chess
 
     static void generateRookMovementTable();
     static void generateBishopMovementTable();
+    static void generateQueenMovementTable();
 
   public:
     Attacks();
@@ -29,6 +29,7 @@ namespace Chess
     static u64 knightMovement[64];
     static u64 rookMovement[64];
     static u64 bishopMovement[64];
+    static u64 queenMovement[64];
 
     static void initialize();
 

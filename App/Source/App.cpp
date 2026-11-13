@@ -21,5 +21,5 @@ int main()
   b.makeMove(move);
   b.prettyPrint();
   Attacks::initialize();
-  b.printBitBoard(Attacks::bishopMovement[Coord::a8]);
+  b.printBitBoard(Attacks::queenMovement[Coord::a1]);
 }
