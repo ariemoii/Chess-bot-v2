@@ -20,7 +20,6 @@ int main()
   Move move = {Coord::a1, Coord::a5};
   b.makeMove(move);
   b.prettyPrint();
-
-  Attacks a;
-  b.printBitBoard(Attacks::knightAttacks[Coord::a1]);
+  Attacks::initialize();
+  b.printBitBoard(Attacks::rookMovement[Coord::a1]);
 }

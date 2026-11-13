@@ -2,8 +2,10 @@
 #define ATTACKS_H_INCLUDED
 
 #include "general.h"
-#include "Board/Piece.h"
 #include "Board/Coord.h"
+#include "Board/Piece.h"
+
+#include <vector>
 
 namespace Chess
 {
@@ -11,15 +13,22 @@ namespace Chess
   class Attacks
   {
   private:
-    void generateKnightAttackTable();
-    u64 generateKnightAttacksSquare(const Coord square);
+    static void generateKnightMovementTable();
+    static u64 generateKnightMovementSquare(const Coord square);
+
+    static u64 generateSlidingPieceMovementSquare(const Coord square, const std::vector<int> directions);
+
+    static void generateRookMovementTable();
 
   public:
     Attacks();
     ~Attacks();
 
-    static u64 pawnAttacks[2][64];
-    static u64 knightAttacks[64];
+    static u64 pawnMovement[2][64];
+    static u64 knightMovement[64];
+    static u64 rookMovement[64];
+
+    static void initialize();
 
     static constexpr u64 FILE_A = 0x0101010101010101ULL;
     static constexpr u64 FILE_B = 0x0202020202020202ULL;
