@@ -21,6 +21,9 @@ namespace Chess
     static void generateBishopMovementTable();
     static void generateQueenMovementTable();
 
+    static void generateKingMovementTable();
+    static u64 generateKingMovementSquare(const Coord square);
+
   public:
     Attacks();
     ~Attacks();
@@ -30,6 +33,7 @@ namespace Chess
     static u64 rookMovement[64];
     static u64 bishopMovement[64];
     static u64 queenMovement[64];
+    static u64 kingMovement[64];
 
     static void initialize();
 
@@ -41,6 +45,15 @@ namespace Chess
     static constexpr u64 FILE_F = 0x2020202020202020ULL;
     static constexpr u64 FILE_G = 0x4040404040404040ULL;
     static constexpr u64 FILE_H = 0x8080808080808080ULL;
+
+    static constexpr u64 RANK_1 = 0x00000000000000FFULL;
+    static constexpr u64 RANK_2 = 0x000000000000FF00ULL;
+    static constexpr u64 RANK_3 = 0x0000000000FF0000ULL;
+    static constexpr u64 RANK_4 = 0x00000000FF000000ULL;
+    static constexpr u64 RANK_5 = 0x000000FF00000000ULL;
+    static constexpr u64 RANK_6 = 0x0000FF0000000000ULL;
+    static constexpr u64 RANK_7 = 0x00FF000000000000ULL;
+    static constexpr u64 RANK_8 = 0xFF00000000000000ULL;
   };
 
 }

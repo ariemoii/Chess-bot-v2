@@ -39,7 +39,7 @@ namespace Chess
     std::cout << "a b c d e f g h\n";
   }
 
-  void Board::printBitBoard(const u64 bitboard) const
+  void Board::printBitBoard(const u64 bitboard)
   {
     for (int rank = 7; rank >= 0; --rank)
     {
