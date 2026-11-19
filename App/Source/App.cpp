@@ -12,6 +12,9 @@ using namespace Chess;
 int main()
 {
   Attacks::initialize();
-
-  printBitBoard(Attacks::pawnAttack[Color::WHITE][Coord::a3]);
+  PositionInfo p = parseFen();
+  p.printInfo();
+  Board b;
+  b.parsePosition(p);
+  b.prettyPrint();
 }

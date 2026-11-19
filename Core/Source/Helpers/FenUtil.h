@@ -21,7 +21,7 @@ namespace Chess
     bool blackCastleKingSide = false;
     bool blackCastleQueenSide = false;
 
-    Coord enPassantSquare = Coord::a1;
+    Coord enPassantSquare = Coord::NO_SQUARE;
 
     int halfMovesSincePawnPushOrPieceCapture = 0;
     int fullMoveClock = 0;

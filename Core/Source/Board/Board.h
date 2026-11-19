@@ -22,6 +22,14 @@ namespace Chess
 
     std::array<Piece, 64> pieceOnSquare;
 
+    Coord epSquare = NO_SQUARE;
+    bool whiteCanKingsideCastle;
+    bool whiteCanQueensideCastle;
+    bool blackCanKingsideCastle;
+    bool blackCanQueensideCastle;
+
+    Color sideToMove;
+
   public:
     Board();
     ~Board();
