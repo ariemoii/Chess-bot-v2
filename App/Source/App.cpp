@@ -12,9 +12,10 @@ using namespace Chess;
 int main()
 {
   Attacks::initialize();
-  PositionInfo p = parseFen();
-  p.printInfo();
-  Board b;
-  b.parsePosition(p);
-  b.prettyPrint();
+
+  for (int i = 0; i < 64; i++)
+  {
+    printBitBoard(Attacks::generateBishopAttackSquare(static_cast<Coord>(i)));
+    std::cout << '\n';
+  }
 }

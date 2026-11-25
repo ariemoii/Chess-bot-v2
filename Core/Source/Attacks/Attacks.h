@@ -19,7 +19,9 @@ namespace Chess
     static u64 generateSlidingPieceMovementSquare(const Coord square, const std::vector<int> directions);
 
     static void generateRookMovementTable();
+
     static void generateBishopMovementTable();
+
     static void generateQueenMovementTable();
 
     static void generateKingMovementTable();
@@ -45,6 +47,10 @@ namespace Chess
 
     static void initialize();
 
+    // temp: perhaps move later to private
+    static u64 generateBishopAttackSquare(const Coord square);
+    static u64 generateRookAttackSquare(const Coord square);
+
     static constexpr u64 FILE_A = 0x0101010101010101ULL;
     static constexpr u64 FILE_B = 0x0202020202020202ULL;
     static constexpr u64 FILE_C = 0x0404040404040404ULL;
@@ -63,7 +69,7 @@ namespace Chess
     static constexpr u64 RANK_7 = 0x00FF000000000000ULL;
     static constexpr u64 RANK_8 = 0xFF00000000000000ULL;
 
-    static constexpr u64 BOARD_EDGES = RANK_8 & RANK_1 & FILE_A & FILE_B;
+    static constexpr u64 BOARD_EDGES = RANK_8 | RANK_1 | FILE_A | FILE_H;
   };
 
 }

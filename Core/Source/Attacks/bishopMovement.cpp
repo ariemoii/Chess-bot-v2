@@ -1,5 +1,6 @@
 #include "Attacks/Attacks.h"
 #include "Board/Coord.h"
+#include "general.h"
 
 #include <vector>
 
@@ -13,4 +14,9 @@ namespace Chess
       Attacks::bishopMovement[i] = generateSlidingPieceMovementSquare(static_cast<Coord>(i), directions);
     }
   };
+
+  u64 Attacks::generateBishopAttackSquare(const Coord square)
+  {
+    return (bishopMovement[square] & ~BOARD_EDGES);
+  }
 }
