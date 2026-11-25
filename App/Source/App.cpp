@@ -15,7 +15,8 @@ int main()
 
   for (int i = 0; i < 64; i++)
   {
-    printBitBoard(Attacks::generateBishopAttackSquare(static_cast<Coord>(i)));
+    printBitBoard(Attacks::generateRookAttackSquare(static_cast<Coord>(i)));
+    std::cout << "square = " << static_cast<Coord>(i);
     std::cout << '\n';
   }
 }

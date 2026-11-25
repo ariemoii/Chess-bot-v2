@@ -13,7 +13,7 @@ namespace Chess
   {
     for (int i = Coord::a1; i <= Coord::h8; i++)
     {
-      Attacks::kingMovement[i] = generateKingMovementSquare(static_cast<Coord>(i));
+      kingMovement[i] = generateKingMovementSquare(static_cast<Coord>(i));
     }
   }
 
