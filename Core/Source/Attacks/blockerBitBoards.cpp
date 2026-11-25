@@ -5,13 +5,13 @@
 
 namespace Chess
 {
-  std::vector<u64> Attacks::createAllBlockerBitBoards(const u64 movementMask)
+  std::vector<u64> Attacks::createAllBlockerBitBoards(const u64 attackMask)
   {
     std::vector<int> moveSquareIndices;
-    // list of all indices in the movementMask set to 1
+    // list of all indices in the attackMask set to 1
     for (int i = 0; i < 64; i++)
     {
-      if (((movementMask >> i) & 1) == 1)
+      if (((attackMask >> i) & 1) == 1)
       {
         moveSquareIndices.push_back(i);
       }

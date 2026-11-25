@@ -50,6 +50,7 @@ namespace Chess
     // temp: perhaps move later to private
     static u64 generateBishopAttackSquare(const Coord square);
     static u64 generateRookAttackSquare(const Coord square);
+    static u64 generateQueenAttackSquare(const Coord square);
 
     static constexpr u64 FILE_A = 0x0101010101010101ULL;
     static constexpr u64 FILE_B = 0x0202020202020202ULL;

@@ -13,4 +13,9 @@ namespace Chess
       Attacks::queenMovement[i] = generateSlidingPieceMovementSquare(static_cast<Coord>(i), directions);
     }
   };
+
+  u64 Attacks::generateQueenAttackSquare(const Coord square)
+  {
+    return generateBishopAttackSquare(square) | generateRookAttackSquare(square);
+  }
 }
