@@ -2,6 +2,7 @@
 #include "Board/Move.h"
 #include "Board/Piece.h"
 #include "Helpers/FenUtil.h"
+#include "general.h"
 
 #include <iostream>
 

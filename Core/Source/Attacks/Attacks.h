@@ -30,6 +30,8 @@ namespace Chess
     static u64 generateWhitePawnAttackSquare(const Coord square);
     static u64 generateBlackPawnAttackSquare(const Coord square);
 
+    static std::vector<u64> createAllBlockerBitBoards(const u64 movement);
+
   public:
     Attacks();
     ~Attacks();
@@ -60,6 +62,8 @@ namespace Chess
     static constexpr u64 RANK_6 = 0x0000FF0000000000ULL;
     static constexpr u64 RANK_7 = 0x00FF000000000000ULL;
     static constexpr u64 RANK_8 = 0xFF00000000000000ULL;
+
+    static constexpr u64 BOARD_EDGES = RANK_8 & RANK_1 & FILE_A & FILE_B;
   };
 
 }

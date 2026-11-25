@@ -1,6 +1,7 @@
 #include "Attacks/Attacks.h"
 #include "Board/Coord.h"
 #include "Board/Color.h"
+#include "general.h"
 
 namespace Chess
 {
