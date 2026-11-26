@@ -11,13 +11,18 @@ namespace Chess
   u64 Attacks::queenMovement[64] = {};
   u64 Attacks::kingMovement[64] = {};
 
+  u64 Attacks::rookAttacks[64][4096] = {};
+  u64 Attacks::rookMagics[64] = {};
+  u64 Attacks::rookMasks[64] = {};
+  int Attacks::rookShifts[64] = {};
+
   Attacks::Attacks() {};
   Attacks::~Attacks() {};
 
   void Attacks::initialize()
   {
     generateKnightMovementTable();
-    generateRookMovementTable();
+    initRookAttacks();
     generateBishopMovementTable();
     generateQueenMovementTable();
     generateKingMovementTable();

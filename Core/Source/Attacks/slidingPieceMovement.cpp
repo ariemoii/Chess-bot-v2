@@ -66,4 +66,44 @@ namespace Chess
 
     return movementBoard;
   }
+
+  u64 Attacks::generateSlidingPieceAttackSquareBlocker(const Coord square, const u64 blockerBitboard, const std::vector<int> directions)
+  {
+    u64 attacks = 0ULL;
+
+    const int start = square;
+
+    for (int direction : directions)
+    {
+      int current = start;
+
+      while (true)
+      {
+        int next = current + direction;
+
+        // Make sure we didn't wrap around the board.
+        int currentFile = current % 8;
+        int nextFile = next % 8;
+
+        if (next < 0 || next >= 64)
+          break;
+
+        // Horizontal movement must stay on the expected adjacent file.
+        if (std::abs(nextFile - currentFile) > 1)
+          break;
+
+        u64 nextBit = 1ULL << next;
+
+        attacks |= nextBit;
+
+        // Stop after including the blocker (capture is possible).
+        if (blockerBitboard & nextBit)
+          break;
+
+        current = next;
+      }
+    }
+
+    return attacks;
+  }
 }

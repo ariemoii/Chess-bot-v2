@@ -18,7 +18,7 @@ namespace Chess
 
     static u64 generateSlidingPieceMovementSquare(const Coord square, const std::vector<int> directions);
 
-    static void generateRookMovementTable();
+    static void initRookAttacks();
 
     static void generateBishopMovementTable();
 
@@ -32,12 +32,29 @@ namespace Chess
     static u64 generateWhitePawnAttackSquare(const Coord square);
     static u64 generateBlackPawnAttackSquare(const Coord square);
 
+    // calculate the bishops movement mask without the board edges
+    static u64 generateBishopAttackSquare(const Coord square);
+
+    // calculate the rook movement mask without the board edges
+    static u64 generateRookAttackSquare(const Coord square);
+
+    // calculate the rook movement mask for a certain blocker bitboard
+    static u64 generateRookAttackSquareBlocker(const Coord square, const u64 blockerBitboard);
+
+    // calculate the queen movement mask without the board edges
+    static u64 generateQueenAttackSquare(const Coord square);
+
+    // create all possible blocker bitboards for the number of legal moves if it were an empty board
     static std::vector<u64> createAllBlockerBitBoards(const u64 movement);
 
   public:
     Attacks();
     ~Attacks();
 
+    // calculate the sliding piece attack mask for a certain blocker bitboard
+    static u64 generateSlidingPieceAttackSquareBlocker(const Coord square, const u64 blockerBitboard, const std::vector<int> directions);
+
+    /* holds all movement when the board is empty including the board edges */
     static u64 pawnAttack[2][64];
     static u64 knightMovement[64];
     static u64 rookMovement[64];
@@ -47,10 +64,17 @@ namespace Chess
 
     static void initialize();
 
-    // temp: perhaps move later to private
-    static u64 generateBishopAttackSquare(const Coord square);
-    static u64 generateRookAttackSquare(const Coord square);
-    static u64 generateQueenAttackSquare(const Coord square);
+    // movementMask without the edges of the board
+    static u64 rookMasks[64];
+
+    // legal moves for a certain blocker case
+    static u64 rookAttacks[64][4096];
+
+    // magic numbers
+    static u64 rookMagics[64];
+
+    // shift numbers for a square
+    static int rookShifts[64];
 
     static constexpr u64 FILE_A = 0x0101010101010101ULL;
     static constexpr u64 FILE_B = 0x0202020202020202ULL;

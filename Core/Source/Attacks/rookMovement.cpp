@@ -1,16 +1,20 @@
 #include "Attacks/Attacks.h"
 #include "Board/Coord.h"
+#include "general.h"
 
 #include <vector>
+#include <bit>
 
 namespace Chess
 {
-  void Attacks::generateRookMovementTable()
+  void Attacks::initRookAttacks()
   {
     std::vector<int> directions = {-8, 8, -1, 1};
     for (int i = 0; i < 64; i++)
     {
       rookMovement[i] = generateSlidingPieceMovementSquare(static_cast<Coord>(i), directions);
+      rookMasks[i] = generateRookAttackSquare(static_cast<Coord>(i));
+      rookShifts[i] = 64 - std::popcount(rookMasks[i]);
     }
   };
 
@@ -40,5 +44,10 @@ namespace Chess
       attackMask &= ~RANK_1;
 
     return attackMask;
+  }
+
+  u64 Attacks::generateRookAttackSquareBlocker(const Coord square, const u64 blockerBitboard)
+  {
+    return generateSlidingPieceAttackSquareBlocker(square, blockerBitboard, {8, -8, 1, -1});
   }
 }
