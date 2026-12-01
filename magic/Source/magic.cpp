@@ -1,3 +1,8 @@
+/**
+ * Script taken from the chess programming wiki.
+ * It generates possible magic numbers for both the rook and the bishop
+ */
+
 #include <stdio.h>
 #include <stdlib.h>
 

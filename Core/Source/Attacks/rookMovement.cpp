@@ -10,11 +10,15 @@ namespace Chess
   void Attacks::initRookAttacks()
   {
     std::vector<int> directions = {-8, 8, -1, 1};
-    for (int i = 0; i < 64; i++)
+    for (int square = 0; square < 64; square++)
     {
-      rookMovement[i] = generateSlidingPieceMovementSquare(static_cast<Coord>(i), directions);
-      rookMasks[i] = generateRookAttackSquare(static_cast<Coord>(i));
-      rookShifts[i] = 64 - std::popcount(rookMasks[i]);
+      rookMovement[square] = generateSlidingPieceMovementSquare(static_cast<Coord>(square), directions);
+      rookMasks[square] = generateRookAttackSquare(static_cast<Coord>(square));
+      rookShifts[square] = 64 - std::popcount(rookMasks[square]);
+      std::vector<u64> blockers = createAllBlockerBitBoards(rookMasks[square]);
+      for (u64 blocker : blockers)
+      {
+      }
     }
   };
 
