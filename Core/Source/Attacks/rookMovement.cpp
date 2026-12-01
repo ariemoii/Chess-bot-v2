@@ -18,6 +18,9 @@ namespace Chess
       std::vector<u64> blockers = createAllBlockerBitBoards(rookMasks[square]);
       for (u64 blocker : blockers)
       {
+        int idx = (blocker * rookMagics[square]) >> rookShifts[square];
+
+        rookAttacks[square][idx] = generateRookAttackSquareBlocker(static_cast<Coord>(square), blocker);
       }
     }
   };
