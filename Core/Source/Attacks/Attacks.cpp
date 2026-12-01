@@ -12,7 +12,6 @@ namespace Chess
   u64 Attacks::kingMovement[64] = {};
 
   u64 Attacks::rookAttacks[64][4096] = {};
-  u64 Attacks::rookMagics[64] = {};
   u64 Attacks::rookMasks[64] = {};
   int Attacks::rookShifts[64] = {};
 
