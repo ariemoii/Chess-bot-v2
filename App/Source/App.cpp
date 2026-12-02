@@ -19,5 +19,4 @@ int main()
   setBit(Coord::d3, blockerBitboard);
   printBitBoard(blockerBitboard);
   std::cout << "\n\n";
-  printBitBoard(Attacks::rookAttacks[Coord::d1][Attacks::rookSquareToIndex(blockerBitboard, Coord::d1)]);
 }

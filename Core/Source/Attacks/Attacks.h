@@ -35,6 +35,9 @@ namespace Chess
     // calculate the bishops movement mask without the board edges
     static u64 generateBishopAttackSquare(const Coord square);
 
+    // calculate the bishops movement mask for a certain blocker bitboard
+    static u64 generateBishopAttackSquareBlocker(const Coord square, const u64 blockerBitboard);
+
     // calculate the rook movement mask without the board edges
     static u64 generateRookAttackSquare(const Coord square);
 
@@ -55,6 +58,7 @@ namespace Chess
     ~Attacks();
 
     static int rookSquareToIndex(const u64 blockerBitboard, const Coord square);
+    static int bishopSquareToIndex(const u64 blockerBitboard, const Coord square);
 
     /* holds all movement when the board is empty including the board edges */
     static u64 pawnAttack[2][64];
@@ -68,15 +72,19 @@ namespace Chess
 
     // movementMask without the edges of the board
     static u64 rookMasks[64];
+    static u64 bishopMasks[64];
 
     // legal moves for a certain blocker case
     static u64 rookAttacks[64][4096];
+    static u64 bishopAttacks[64][512];
 
     // magic numbers
     static const u64 rookMagics[64];
+    static const u64 bishopMagics[64];
 
     // shift numbers for a square
     static int rookShifts[64];
+    static int bishopShifts[64];
 
     static constexpr u64 FILE_A = 0x0101010101010101ULL;
     static constexpr u64 FILE_B = 0x0202020202020202ULL;

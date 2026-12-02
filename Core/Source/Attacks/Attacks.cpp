@@ -15,6 +15,10 @@ namespace Chess
   u64 Attacks::rookMasks[64] = {};
   int Attacks::rookShifts[64] = {};
 
+  u64 Attacks::bishopAttacks[64][512] = {};
+  u64 Attacks::bishopMasks[64] = {};
+  int Attacks::bishopShifts[64] = {};
+
   Attacks::Attacks() {};
   Attacks::~Attacks() {};
 
