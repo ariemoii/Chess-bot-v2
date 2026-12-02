@@ -47,12 +47,14 @@ namespace Chess
     // create all possible blocker bitboards for the number of legal moves if it were an empty board
     static std::vector<u64> createAllBlockerBitBoards(const u64 movement);
 
+    // calculate the sliding piece attack mask for a certain blocker bitboard
+    static u64 generateSlidingPieceAttackSquareBlocker(const Coord square, const u64 blockerBitboard, const std::vector<int> directions);
+
   public:
     Attacks();
     ~Attacks();
 
-    // calculate the sliding piece attack mask for a certain blocker bitboard
-    static u64 generateSlidingPieceAttackSquareBlocker(const Coord square, const u64 blockerBitboard, const std::vector<int> directions);
+    static int rookSquareToIndex(const u64 blockerBitboard, const Coord square);
 
     /* holds all movement when the board is empty including the board edges */
     static u64 pawnAttack[2][64];
@@ -71,7 +73,7 @@ namespace Chess
     static u64 rookAttacks[64][4096];
 
     // magic numbers
-    static u64 rookMagics[64];
+    static const u64 rookMagics[64];
 
     // shift numbers for a square
     static int rookShifts[64];

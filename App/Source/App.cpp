@@ -13,12 +13,11 @@ int main()
 {
   Attacks::initialize();
   u64 blockerBitboard = 0ULL;
-  setBit(Coord::b4, blockerBitboard);
+  setBit(Coord::b1, blockerBitboard);
   setBit(Coord::d6, blockerBitboard);
-  setBit(Coord::h4, blockerBitboard);
+  setBit(Coord::a1, blockerBitboard);
   setBit(Coord::d3, blockerBitboard);
-  std::cout << "blockerbitboard = \n";
   printBitBoard(blockerBitboard);
-  putchar('\n');
-  printBitBoard(Attacks::generateSlidingPieceAttackSquareBlocker(Coord::d4, blockerBitboard, {8, -8, -1, 1}));
+  std::cout << "\n\n";
+  printBitBoard(Attacks::rookAttacks[Coord::d1][Attacks::rookSquareToIndex(blockerBitboard, Coord::d1)]);
 }

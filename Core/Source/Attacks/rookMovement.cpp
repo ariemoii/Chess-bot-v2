@@ -58,7 +58,12 @@ namespace Chess
     return generateSlidingPieceAttackSquareBlocker(square, blockerBitboard, {8, -8, 1, -1});
   }
 
-  u64 rookMagics[64] = {
+  int Attacks::rookSquareToIndex(const u64 blockerBitboard, const Coord square)
+  {
+    return ((blockerBitboard & rookMasks[square]) * rookMagics[square]) >> rookShifts[square];
+  }
+
+  const u64 Attacks::rookMagics[64] = {
       0xa8002c000108020ULL,
       0x6c00049b0002001ULL,
       0x100200010090040ULL,
