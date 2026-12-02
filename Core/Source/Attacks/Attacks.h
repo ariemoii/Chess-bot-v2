@@ -13,21 +13,21 @@ namespace Chess
   class Attacks
   {
   private:
-    static void generateKnightMovementTable();
+    static void initKnightAttacks();
     static u64 generateKnightMovementSquare(const Coord square);
 
     static u64 generateSlidingPieceMovementSquare(const Coord square, const std::vector<int> directions);
 
     static void initRookAttacks();
 
-    static void generateBishopMovementTable();
+    static void initBishopAttacks();
 
-    static void generateQueenMovementTable();
+    static void initQueenAttacks();
 
-    static void generateKingMovementTable();
+    static void initKingAttacks();
     static u64 generateKingMovementSquare(const Coord square);
 
-    static void generatePawnAttackTable();
+    static void initPawnAttacks();
     static u64 generatePawnAttackSquare(const Coord square, const Color color);
     static u64 generateWhitePawnAttackSquare(const Coord square);
     static u64 generateBlackPawnAttackSquare(const Coord square);
@@ -57,8 +57,9 @@ namespace Chess
     Attacks();
     ~Attacks();
 
-    static int rookSquareToIndex(const u64 blockerBitboard, const Coord square);
-    static int bishopSquareToIndex(const u64 blockerBitboard, const Coord square);
+    static u64 rookLegalMoves(const u64 blockerBitboard, const Coord square);
+    static u64 bishopLegalMoves(const u64 blockerBitboard, const Coord square);
+    static u64 queenLegalMoves(const u64 blockerBitboard, const Coord square);
 
     /* holds all movement when the board is empty including the board edges */
     static u64 pawnAttack[2][64];

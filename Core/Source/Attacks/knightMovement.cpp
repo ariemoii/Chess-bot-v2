@@ -5,7 +5,7 @@
 namespace Chess
 {
 
-  void Attacks::generateKnightMovementTable()
+  void Attacks::initKnightAttacks()
   {
     for (int i = Coord::a1; i <= Coord::h8; i++)
     {

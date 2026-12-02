@@ -24,12 +24,12 @@ namespace Chess
 
   void Attacks::initialize()
   {
-    generateKnightMovementTable();
+    initKnightAttacks();
     initRookAttacks();
-    generateBishopMovementTable();
-    generateQueenMovementTable();
-    generateKingMovementTable();
-    generatePawnAttackTable();
+    initBishopAttacks();
+    initQueenAttacks();
+    initKingAttacks();
+    initPawnAttacks();
   }
 
 }

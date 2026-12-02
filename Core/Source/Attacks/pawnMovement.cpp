@@ -5,7 +5,7 @@
 
 namespace Chess
 {
-  void Attacks::generatePawnAttackTable()
+  void Attacks::initPawnAttacks()
   {
     for (int i = Coord::a1; i <= Coord::h8; i++)
     {

@@ -58,9 +58,9 @@ namespace Chess
     return generateSlidingPieceAttackSquareBlocker(square, blockerBitboard, {8, -8, 1, -1});
   }
 
-  int Attacks::rookSquareToIndex(const u64 blockerBitboard, const Coord square)
+  u64 Attacks::rookLegalMoves(const u64 blockerBitboard, const Coord square)
   {
-    return ((blockerBitboard & rookMasks[square]) * rookMagics[square]) >> rookShifts[square];
+    return rookAttacks[square][((blockerBitboard & rookMasks[square]) * rookMagics[square]) >> rookShifts[square]];
   }
 
   const u64 Attacks::rookMagics[64] = {

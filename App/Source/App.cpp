@@ -15,8 +15,9 @@ int main()
   u64 blockerBitboard = 0ULL;
   setBit(Coord::b1, blockerBitboard);
   setBit(Coord::d6, blockerBitboard);
-  setBit(Coord::a1, blockerBitboard);
+  setBit(Coord::b2, blockerBitboard);
   setBit(Coord::d3, blockerBitboard);
   printBitBoard(blockerBitboard);
   std::cout << "\n\n";
+  printBitBoard(Attacks::queenLegalMoves(blockerBitboard, Coord::d4));
 }

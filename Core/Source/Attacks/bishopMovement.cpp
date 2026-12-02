@@ -6,7 +6,7 @@
 
 namespace Chess
 {
-  void Attacks::generateBishopMovementTable()
+  void Attacks::initBishopAttacks()
   {
     std::vector<int> directions = {-7, 7, -9, 9};
     for (int square = 0; square < 64; square++)
@@ -34,9 +34,9 @@ namespace Chess
     return generateSlidingPieceAttackSquareBlocker(square, blockerBitboard, {-7, 7, -9, 9});
   }
 
-  int Attacks::bishopSquareToIndex(const u64 blockerBitboard, const Coord square)
+  u64 Attacks::bishopLegalMoves(const u64 blockerBitboard, const Coord square)
   {
-    return ((blockerBitboard & bishopMasks[square]) * bishopMagics[square]) >> bishopShifts[square];
+    return bishopAttacks[square][((blockerBitboard & bishopMasks[square]) * bishopMagics[square]) >> bishopShifts[square]];
   }
 
   const u64 Attacks::bishopMagics[64] = {

@@ -9,7 +9,7 @@
 namespace Chess
 {
 
-  void Attacks::generateKingMovementTable()
+  void Attacks::initKingAttacks()
   {
     for (int i = Coord::a1; i <= Coord::h8; i++)
     {
