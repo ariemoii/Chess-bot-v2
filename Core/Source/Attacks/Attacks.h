@@ -53,6 +53,22 @@ namespace Chess
     // calculate the sliding piece attack mask for a certain blocker bitboard
     static u64 generateSlidingPieceAttackSquareBlocker(const Coord square, const u64 blockerBitboard, const std::vector<int> directions);
 
+    // movementMask without the edges of the board
+    static u64 rookMasks[64];
+    static u64 bishopMasks[64];
+
+    // legal moves for a certain blocker case
+    static u64 rookAttacks[64][4096];
+    static u64 bishopAttacks[64][512];
+
+    // magic numbers
+    static const u64 rookMagics[64];
+    static const u64 bishopMagics[64];
+
+    // shift numbers for a square
+    static int rookShifts[64];
+    static int bishopShifts[64];
+
   public:
     Attacks();
     ~Attacks();
@@ -70,22 +86,6 @@ namespace Chess
     static u64 kingMovement[64];
 
     static void initialize();
-
-    // movementMask without the edges of the board
-    static u64 rookMasks[64];
-    static u64 bishopMasks[64];
-
-    // legal moves for a certain blocker case
-    static u64 rookAttacks[64][4096];
-    static u64 bishopAttacks[64][512];
-
-    // magic numbers
-    static const u64 rookMagics[64];
-    static const u64 bishopMagics[64];
-
-    // shift numbers for a square
-    static int rookShifts[64];
-    static int bishopShifts[64];
 
     static constexpr u64 FILE_A = 0x0101010101010101ULL;
     static constexpr u64 FILE_B = 0x0202020202020202ULL;
