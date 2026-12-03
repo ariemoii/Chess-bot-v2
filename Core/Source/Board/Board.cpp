@@ -48,7 +48,7 @@ namespace Chess
     removePiece(pieceOnToSquare, move.toSquare);
     removePiece(pieceOnFromSquare, move.fromSquare);
     pieceOnSquare[move.fromSquare] = Piece::PIECE_NONE;
-    pieceOnSquare[move.fromSquare] = pieceOnFromSquare;
+    pieceOnSquare[move.toSquare] = pieceOnFromSquare;
   }
 
   void Board::prettyPrint() const

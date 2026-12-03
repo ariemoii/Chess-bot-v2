@@ -8,8 +8,8 @@ namespace Chess
 
   struct Move
   {
-    int fromSquare;
-    int toSquare;
+    Coord fromSquare;
+    Coord toSquare;
 
     bool pawnTwoSquares = false;
 
@@ -60,6 +60,7 @@ namespace Chess
     bool isPawnTwoSquaresForwardMove() const { return flags & PAWN_TWO_SQUARES; }
     int getPromotionFlags() const { return flags & PROMOTION_FLAGS; }
 
+    // perhaps i need to fix this later
     bool operator==(const Move &m) const
     {
       return fromSquare == m.fromSquare && toSquare == m.toSquare;
