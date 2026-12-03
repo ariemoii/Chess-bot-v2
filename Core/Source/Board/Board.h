@@ -83,7 +83,7 @@ namespace Chess
       return allOccupancy;
     }
 
-    Piece getPieceOnSquare(Coord coord)
+    Piece getPieceOnSquare(Coord coord) const
     {
       return pieceOnSquare[coord];
     }
