@@ -4,6 +4,8 @@
 #include "Board/Coord.h"
 #include "Attacks/Attacks.h"
 #include "Board/Color.h"
+#include "MoveGeneration/MoveGenerator.h"
+#include "MoveGeneration/MoveList.h"
 
 #include <iostream>
 
@@ -12,12 +14,18 @@ using namespace Chess;
 int main()
 {
   Attacks::initialize();
-  u64 blockerBitboard = 0ULL;
-  setBit(Coord::b1, blockerBitboard);
-  setBit(Coord::d6, blockerBitboard);
-  setBit(Coord::b2, blockerBitboard);
-  setBit(Coord::d3, blockerBitboard);
-  printBitBoard(blockerBitboard);
+
+  PositionInfo p = parseFen("k7/3p4/8/4N3/8/3P4/8/K7 w - - 0 1");
+  p.printInfo();
+
   std::cout << "\n\n";
-  printBitBoard(Attacks::queenLegalMoves(blockerBitboard, Coord::d4));
+  Board b;
+  b.parsePosition(p);
+  b.prettyPrint();
+  MoveGenerator mg;
+  MoveList moveList = mg.generateLegalMoves(b);
+  printBitBoard(Attacks::knightMovement[Coord::e5]);
+  std::cout << '\n';
+  printBitBoard(Attacks::knightLegalMoves(Coord::e5));
+  std::cout << moveList << std::endl;
 }

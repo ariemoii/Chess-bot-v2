@@ -2,12 +2,9 @@
 #define MOVEGENERATOR_H_INCLUDED
 
 #include "Board/Board.h"
-#include "Board/Move.h"
 #include "Attacks/Attacks.h"
-#include "Board/Coord.h"
 #include "MoveGeneration/MoveList.h"
-
-#include <vector>
+#include "general.h"
 
 namespace Chess
 {
@@ -15,6 +12,15 @@ namespace Chess
   {
 
   private:
+    inline int popLSB(u64 &bitBoard) const
+    {
+      if (!bitBoard)
+        return 0;
+      int square = std::countr_zero(bitBoard);
+      bitBoard &= bitBoard - 1;
+      return square;
+    }
+
     void generateLegalKnightMoves(const Board &board, MoveList &moveList) const;
 
   public:

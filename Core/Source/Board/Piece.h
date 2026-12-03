@@ -6,22 +6,19 @@ namespace Chess
 
   enum Piece
   {
-    WHITE_KNIGHT,
-    WHITE_ROOK,
-    WHITE_BISHOP,
-    WHITE_KING,
-    WHITE_QUEEN,
+    PIECE_NONE,
     WHITE_PAWN,
-
-    BLACK_KNIGHT,
-    BLACK_ROOK,
-    BLACK_BISHOP,
-    BLACK_KING,
-    BLACK_QUEEN,
+    WHITE_KNIGHT,
+    WHITE_BISHOP,
+    WHITE_ROOK,
+    WHITE_QUEEN,
+    WHITE_KING,
     BLACK_PAWN,
-
-    NUM_PIECE,
-    PIECE_NONE
+    BLACK_KNIGHT,
+    BLACK_BISHOP,
+    BLACK_ROOK,
+    BLACK_QUEEN,
+    BLACK_KING
   };
 
 }

@@ -76,6 +76,7 @@ namespace Chess
     static u64 rookLegalMoves(const u64 blockerBitboard, const Coord square);
     static u64 bishopLegalMoves(const u64 blockerBitboard, const Coord square);
     static u64 queenLegalMoves(const u64 blockerBitboard, const Coord square);
+    static u64 knightLegalMoves(const Coord square);
 
     /* holds all movement when the board is empty including the board edges */
     static u64 pawnAttack[2][64];

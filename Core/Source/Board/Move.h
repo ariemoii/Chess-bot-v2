@@ -3,15 +3,19 @@
 
 #include "Board/Coord.h"
 
+#include <ostream>
+
 namespace Chess
 {
 
   struct Move
   {
-    Coord fromSquare;
-    Coord toSquare;
+    Coord fromSquare = Coord::NO_SQUARE;
+    Coord toSquare = Coord::NO_SQUARE;
 
-    bool pawnTwoSquares = false;
+    Move() = default;
+
+    Move(Coord from, Coord to) : fromSquare(from), toSquare(to) {};
 
     // kingCastleMove: bit 1
     // queenCastleMove: bit 2
@@ -64,6 +68,11 @@ namespace Chess
     bool operator==(const Move &m) const
     {
       return fromSquare == m.fromSquare && toSquare == m.toSquare;
+    }
+
+    friend std::ostream &operator<<(std::ostream &out, Move &m)
+    {
+      return out << m.fromSquare << ' ' << m.toSquare << (m.getPromotionFlags() ? "=Q" : "");
     }
   };
 

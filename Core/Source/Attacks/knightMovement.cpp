@@ -35,4 +35,9 @@ namespace Chess
     return movementBoard;
   }
 
+  u64 Attacks::knightLegalMoves(const Coord square)
+  {
+    return knightMovement[square];
+  }
+
 }

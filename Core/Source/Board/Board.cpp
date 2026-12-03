@@ -4,8 +4,6 @@
 #include "Helpers/FenUtil.h"
 #include "general.h"
 
-#include <iostream>
-
 namespace Chess
 {
 
@@ -15,7 +13,7 @@ namespace Chess
   }
   Board::~Board() {}
 
-  void Board::parsePosition(const PositionInfo position)
+  void Board::parsePosition(const PositionInfo &position)
   {
     pieceOnSquare = position.squares;
     for (int sq = 0; sq < pieceOnSquare.size(); sq++)
@@ -53,7 +51,7 @@ namespace Chess
 
   void Board::prettyPrint() const
   {
-    constexpr char pieceToChar[Piece::NUM_PIECE + 5] = {
+    constexpr char pieceToChar[32] = {
         'N', 'R', 'B', 'K', 'Q', 'P',
         'n', 'r', 'b', 'k', 'q', 'p', '.', '.'};
 
@@ -68,7 +66,7 @@ namespace Chess
 
         bool foundPiece = false;
 
-        for (int k = 0; k < Piece::NUM_PIECE; ++k)
+        for (int k = 0; k < Piece::BLACK_KING + 1; ++k)
         {
           if (bitboards[k] & mask)
           {

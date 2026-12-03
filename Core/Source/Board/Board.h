@@ -15,7 +15,7 @@ namespace Chess
   class Board
   {
   private:
-    u64 bitboards[Piece::NUM_PIECE] = {0};
+    u64 bitboards[32] = {0};
     u64 occupancyWhite = 0;
     u64 occupancyBlack = 0;
     u64 allOccupancy = 0;
@@ -28,26 +28,32 @@ namespace Chess
     bool blackCanKingsideCastle;
     bool blackCanQueensideCastle;
 
-    Color sideToMove;
-
   public:
     Board();
     ~Board();
 
+    Color sideToMove = Color::WHITE;
+
+    // the main makeMove function. This functio assumes the move it gets is legal, and plays it on the board
     void makeMove(const Move move);
 
-    void parsePosition(const PositionInfo position);
+    void parsePosition(const PositionInfo &position);
 
-    void addPiece(const Piece piece, const Coord square)
+    void addPiece(Piece piece, Coord square)
     {
-      const u64 mask = 1ULL << square;
+      if (piece == Piece::PIECE_NONE)
+        return;
+
+      const u64 mask = 1ULL << static_cast<int>(square);
+
       bitboards[piece] |= mask;
       allOccupancy |= mask;
-
       pieceOnSquare[square] = piece;
 
-      const bool isBlack = piece >= Piece::BLACK_PAWN && piece < Piece::NUM_PIECE;
-      isBlack ? occupancyBlack |= mask : occupancyWhite |= mask;
+      if (piece >= Piece::BLACK_PAWN && piece <= Piece::BLACK_KING)
+        occupancyBlack |= mask;
+      else
+        occupancyWhite |= mask;
     }
 
     void removePiece(const Piece piece, const Coord square)

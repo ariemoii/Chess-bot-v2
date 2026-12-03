@@ -121,7 +121,7 @@ namespace Chess
   void PositionInfo::printInfo()
   {
 
-    constexpr char pieceToChar[Piece::PIECE_NONE + 3] = {
+    constexpr char pieceToChar[32] = {
         'N', 'R', 'B', 'K', 'Q', 'P',
         'n', 'r', 'b', 'k', 'q', 'p', '.', '.'};
 
