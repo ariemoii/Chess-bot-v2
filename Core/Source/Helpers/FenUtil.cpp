@@ -122,8 +122,20 @@ namespace Chess
   {
 
     constexpr char pieceToChar[32] = {
-        'N', 'R', 'B', 'K', 'Q', 'P',
-        'n', 'r', 'b', 'k', 'q', 'p', '.', '.'};
+        '.',
+        'P',
+        'N',
+        'B',
+        'R',
+        'Q',
+        'K',
+        'p',
+        'n',
+        'b',
+        'r',
+        'q',
+        'k',
+    };
 
     for (int i = 7; i >= 0; i--)
     {
