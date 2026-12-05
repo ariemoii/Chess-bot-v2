@@ -12,6 +12,7 @@ namespace Chess
     generateLegalKnightMoves(board, moveList);
     generateLegalRookMoves(board, moveList);
     generateLegalBishopMoves(board, moveList);
+    generateLegalQueenMoves(board, moveList);
     return moveList;
   }
 
@@ -50,7 +51,6 @@ namespace Chess
   {
     u64 bishops = (board.sideToMove == Color::WHITE) ? board.getPieceBitboard(WHITE_BISHOP) : board.getPieceBitboard(BLACK_BISHOP);
     u64 allPieces = board.getAllPieces();
-    printBitBoard(board.getColorBitboard(Color::WHITE));
     while (bishops)
     {
       Coord from = static_cast<Coord>(popLSB(bishops));
@@ -58,6 +58,22 @@ namespace Chess
       while (bishopAttacks)
       {
         Coord to = static_cast<Coord>(popLSB(bishopAttacks));
+        moveList.add(Move(from, to));
+      }
+    }
+  }
+
+  void MoveGenerator::generateLegalQueenMoves(const Board &board, MoveList &moveList) const
+  {
+    u64 queens = (board.sideToMove == Color::WHITE) ? board.getPieceBitboard(WHITE_QUEEN) : board.getPieceBitboard(BLACK_QUEEN);
+    u64 allPieces = board.getAllPieces();
+    while (queens)
+    {
+      Coord from = static_cast<Coord>(popLSB(queens));
+      u64 queenAttacks = Attacks::queenLegalMoves(allPieces, from) & ~board.getColorBitboard(board.sideToMove);
+      while (queenAttacks)
+      {
+        Coord to = static_cast<Coord>(popLSB(queenAttacks));
         moveList.add(Move(from, to));
       }
     }

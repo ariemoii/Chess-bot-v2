@@ -15,7 +15,7 @@ int main()
 {
   Attacks::initialize();
 
-  PositionInfo p = parseFen("k7/6p1/1P6/2p5/3B4/8/1P3P2/K7 w - - 0 1");
+  PositionInfo p = parseFen("k7/6p1/1P6/2p5/ppPQ2PP/8/1P3P2/K7 w - - 0 1");
   p.printInfo();
 
   std::cout << "\n\n";
