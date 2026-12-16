@@ -3,6 +3,7 @@
 #include "Attacks/Attacks.h"
 
 #include "general.h"
+#include "Helpers/Bitboard.h"
 
 namespace Chess
 {
@@ -76,6 +77,21 @@ namespace Chess
         Coord to = static_cast<Coord>(popLSB(queenAttacks));
         moveList.add(Move(from, to));
       }
+    }
+  }
+
+  // IMPLEMENT
+  void MoveGenerator::generateLegalPawnMoves(const Board &board, MoveList &moveList) const
+  {
+    u64 pawns = (board.sideToMove == Color::WHITE) ? board.getPieceBitboard(WHITE_PAWN) : board.getPieceBitboard(BLACK_PAWN);
+    // get the home rank of a pawn on a 0-7 rank board for double pawn moves
+    int homeRank = (board.sideToMove == Color::WHITE) ? 1 : 6;
+    int pushDir = board.sideToMove == Color::WHITE ? 1 : -1;
+    int pushOffset = pushDir * 8;
+    while (pawns)
+    {
+      Coord from = static_cast<Coord>(popLSB(pawns));
+      int rank = from / 8;
     }
   }
 

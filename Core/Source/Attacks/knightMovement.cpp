@@ -20,17 +20,17 @@ namespace Chess
 
     setBit(square, pieceBoard);
 
-    movementBoard |= (pieceBoard >> 15) & ~Attacks::FILE_A;
-    movementBoard |= (pieceBoard >> 17) & ~Attacks::FILE_H;
+    movementBoard |= (pieceBoard >> 15) & ~Bitboard::FILE_A;
+    movementBoard |= (pieceBoard >> 17) & ~Bitboard::FILE_H;
 
-    movementBoard |= (pieceBoard >> 6) & ~(Attacks::FILE_A | Attacks::FILE_B);
-    movementBoard |= (pieceBoard >> 10) & ~(Attacks::FILE_G | Attacks::FILE_H);
+    movementBoard |= (pieceBoard >> 6) & ~(Bitboard::FILE_A | Bitboard::FILE_B);
+    movementBoard |= (pieceBoard >> 10) & ~(Bitboard::FILE_G | Bitboard::FILE_H);
 
-    movementBoard |= (pieceBoard << 10) & ~(Attacks::FILE_A | Attacks::FILE_B);
-    movementBoard |= (pieceBoard << 6) & ~(Attacks::FILE_G | Attacks::FILE_H);
+    movementBoard |= (pieceBoard << 10) & ~(Bitboard::FILE_A | Bitboard::FILE_B);
+    movementBoard |= (pieceBoard << 6) & ~(Bitboard::FILE_G | Bitboard::FILE_H);
 
-    movementBoard |= (pieceBoard << 17) & ~Attacks::FILE_A;
-    movementBoard |= (pieceBoard << 15) & ~Attacks::FILE_H;
+    movementBoard |= (pieceBoard << 17) & ~Bitboard::FILE_A;
+    movementBoard |= (pieceBoard << 15) & ~Bitboard::FILE_H;
 
     return movementBoard;
   }

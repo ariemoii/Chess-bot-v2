@@ -35,8 +35,8 @@ namespace Chess
     u64 pieceBitBoard = 0;
     setBit(square, pieceBitBoard);
 
-    attackBitboard |= ((pieceBitBoard << 7) & ~Attacks::FILE_H);
-    attackBitboard |= ((pieceBitBoard << 9) & ~Attacks::FILE_A);
+    attackBitboard |= ((pieceBitBoard << 7) & ~Bitboard::FILE_H);
+    attackBitboard |= ((pieceBitBoard << 9) & ~Bitboard::FILE_A);
 
     return attackBitboard;
   }
@@ -47,8 +47,8 @@ namespace Chess
     u64 pieceBitBoard = 0;
     setBit(square, pieceBitBoard);
 
-    attackBitboard |= ((pieceBitBoard >> 7) & ~Attacks::FILE_A);
-    attackBitboard |= ((pieceBitBoard >> 9) & ~Attacks::FILE_H);
+    attackBitboard |= ((pieceBitBoard >> 7) & ~Bitboard::FILE_A);
+    attackBitboard |= ((pieceBitBoard >> 9) & ~Bitboard::FILE_H);
     return attackBitboard;
   }
 }

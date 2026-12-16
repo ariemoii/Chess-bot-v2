@@ -24,17 +24,17 @@ namespace Chess
 
     setBit(square, pieceBoard);
 
-    movementBoard |= (pieceBoard >> 1) & ~Attacks::FILE_H;
-    movementBoard |= (pieceBoard << 1) & ~Attacks::FILE_A;
+    movementBoard |= (pieceBoard >> 1) & ~Bitboard::FILE_H;
+    movementBoard |= (pieceBoard << 1) & ~Bitboard::FILE_A;
 
     movementBoard |= (pieceBoard >> 8);
     movementBoard |= (pieceBoard << 8);
 
-    movementBoard |= (pieceBoard >> 7) & ~Attacks::FILE_A;
-    movementBoard |= (pieceBoard << 7) & ~Attacks::FILE_H;
+    movementBoard |= (pieceBoard >> 7) & ~Bitboard::FILE_A;
+    movementBoard |= (pieceBoard << 7) & ~Bitboard::FILE_H;
 
-    movementBoard |= (pieceBoard >> 9) & ~Attacks::FILE_H;
-    movementBoard |= (pieceBoard << 9) & ~Attacks::FILE_A;
+    movementBoard |= (pieceBoard >> 9) & ~Bitboard::FILE_H;
+    movementBoard |= (pieceBoard << 9) & ~Bitboard::FILE_A;
 
     return movementBoard;
   }
