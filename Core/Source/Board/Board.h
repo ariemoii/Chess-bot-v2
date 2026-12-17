@@ -79,6 +79,11 @@ namespace Chess
       return bitboards[piece];
     }
 
+    Color getOppositeColor(Color color) const
+    {
+      return color == Color::WHITE ? Color::BLACK : Color::WHITE;
+    }
+
     u64 getColorBitboard(Color color) const
     {
       return (color == Color::BLACK ? occupancyBlack : occupancyWhite);
@@ -91,7 +96,14 @@ namespace Chess
 
     Piece getPieceOnSquare(Coord coord) const
     {
+      if (coord < 0 || coord >= 64)
+        return Piece::PIECE_NONE;
       return pieceOnSquare[coord];
+    }
+
+    Coord getEPSquare() const
+    {
+      return epSquare;
     }
   };
 

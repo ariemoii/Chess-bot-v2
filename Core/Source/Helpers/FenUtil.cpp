@@ -98,16 +98,16 @@ void parseBoardState(std::istringstream &iss, Chess::PositionInfo &pInfo)
     }
   }
 
-  // moet nog: en passant square zetten, halfmove clock parsen, fullmove clock parsen
-  int sqAsInt = 0;
+  int sqAsInt = Chess::Coord::NO_SQUARE;
   std::string squareAsString;
   iss >> squareAsString;
   if (squareAsString != "-")
   {
+    sqAsInt = 0;
     // file
-    sqAsInt += squareAsString[0] - 'a' + '0';
+    sqAsInt += squareAsString[0] - 'a';
     // rank
-    sqAsInt += (squareAsString[1] - '0') * 8;
+    sqAsInt += (squareAsString[1] - '0' - 1) * 8;
     pInfo.enPassantSquare = static_cast<Chess::Coord>(sqAsInt);
   }
 

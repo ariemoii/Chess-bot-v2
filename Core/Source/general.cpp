@@ -20,6 +20,10 @@ namespace Chess
 
   void setBit(int square, u64 &bitboard)
   {
+    if (square >= 64)
+    {
+      return;
+    }
     bitboard |= (1ULL << square);
   }
 

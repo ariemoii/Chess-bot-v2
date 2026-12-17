@@ -1,6 +1,10 @@
 #include "MoveGeneration/MoveGenerator.h"
 #include "MoveGeneration/MoveList.h"
 #include "Attacks/Attacks.h"
+#include "Board/Board.h"
+#include "Board/Piece.h"
+#include "Board/Coord.h"
+#include "Board/Move.h"
 
 #include "general.h"
 #include "Helpers/Bitboard.h"
@@ -10,10 +14,11 @@ namespace Chess
   MoveList MoveGenerator::generateLegalMoves(const Board &board) const
   {
     MoveList moveList;
-    generateLegalKnightMoves(board, moveList);
-    generateLegalRookMoves(board, moveList);
-    generateLegalBishopMoves(board, moveList);
-    generateLegalQueenMoves(board, moveList);
+    // generateLegalKnightMoves(board, moveList);
+    // generateLegalRookMoves(board, moveList);
+    // generateLegalBishopMoves(board, moveList);
+    // generateLegalQueenMoves(board, moveList);
+    generateLegalPawnMoves(board, moveList);
     return moveList;
   }
 
@@ -80,18 +85,54 @@ namespace Chess
     }
   }
 
-  // IMPLEMENT
+  // IMPLEMENT: handle promotion
   void MoveGenerator::generateLegalPawnMoves(const Board &board, MoveList &moveList) const
   {
     u64 pawns = (board.sideToMove == Color::WHITE) ? board.getPieceBitboard(WHITE_PAWN) : board.getPieceBitboard(BLACK_PAWN);
+    u64 oppositePieces = board.getColorBitboard(board.getOppositeColor(board.sideToMove));
     // get the home rank of a pawn on a 0-7 rank board for double pawn moves
     int homeRank = (board.sideToMove == Color::WHITE) ? 1 : 6;
     int pushDir = board.sideToMove == Color::WHITE ? 1 : -1;
     int pushOffset = pushDir * 8;
+
+    u64 epAsBitboard = 0ULL;
+    setBit(board.getEPSquare(), epAsBitboard);
+
     while (pawns)
     {
       Coord from = static_cast<Coord>(popLSB(pawns));
-      int rank = from / 8;
+
+      // pawn attacks
+      u64 allPawnMoves = Attacks::pawnAttack[board.sideToMove][from] & oppositePieces;
+
+      // add EP move
+      if (epAsBitboard & Attacks::pawnAttack[board.sideToMove][from])
+      {
+        Move epMove = Move(from, board.getEPSquare());
+        epMove.setIsEnPassant();
+        moveList.add(epMove);
+      }
+
+      // add single & double push movement
+      Piece onSquareInFront = board.getPieceOnSquare(from + pushOffset);
+      if (onSquareInFront == Piece::PIECE_NONE)
+      {
+        setBit(from + pushOffset, allPawnMoves);
+        Piece onSquareTwoInFront = board.getPieceOnSquare(from + 2 * pushOffset);
+        if ((from / 8) == homeRank && onSquareTwoInFront == Piece::PIECE_NONE)
+        {
+          Move doublePushMove = Move(from, from + 2 * pushOffset);
+          doublePushMove.setPawnTwoSquares();
+          moveList.add(doublePushMove);
+        }
+      }
+
+      // generate the final pseudo-legal moves minus promotions
+      while (allPawnMoves)
+      {
+        Coord to = static_cast<Coord>(popLSB(allPawnMoves));
+        moveList.add(Move(from, to));
+      }
     }
   }
 

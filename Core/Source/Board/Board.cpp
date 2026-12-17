@@ -13,6 +13,7 @@ namespace Chess
   }
   Board::~Board() {}
 
+  // TODO: castle rights, en passant
   void Board::parsePosition(const PositionInfo &position)
   {
     pieceOnSquare = position.squares;
@@ -20,6 +21,9 @@ namespace Chess
     {
       addPiece(pieceOnSquare[sq], static_cast<Coord>(sq));
     }
+
+    if (position.enPassantSquare != Coord::NO_SQUARE)
+      epSquare = position.enPassantSquare;
   }
 
   void Board::printBitBoard(const Piece piece) const
