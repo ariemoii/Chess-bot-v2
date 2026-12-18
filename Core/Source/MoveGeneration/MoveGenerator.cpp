@@ -11,15 +11,37 @@
 
 namespace Chess
 {
-  MoveList MoveGenerator::generateLegalMoves(const Board &board) const
+  MoveList MoveGenerator::generatePseudoLegalMoves(const Board &board) const
   {
     MoveList moveList;
-    // generateLegalKnightMoves(board, moveList);
-    // generateLegalRookMoves(board, moveList);
-    // generateLegalBishopMoves(board, moveList);
-    // generateLegalQueenMoves(board, moveList);
+    generateLegalKnightMoves(board, moveList);
+    generateLegalRookMoves(board, moveList);
+    generateLegalBishopMoves(board, moveList);
+    generateLegalQueenMoves(board, moveList);
     generateLegalPawnMoves(board, moveList);
     return moveList;
+  }
+
+  MoveList MoveGenerator::generateLegalMoves(Board &board) const
+  {
+    MoveList pseudo = generatePseudoLegalMoves(board);
+    MoveList legal;
+
+    for (size_t idx = 0; idx < legal.count; ++idx)
+    {
+      board.makeMove(pseudo[idx]);
+      if (!board.isSquareAttacked(board.getKingSquare(board.sideToMove), board.getOppositeColor(board.sideToMove)))
+      {
+        legal.add(pseudo[idx]);
+      }
+
+      board.unmakeMove(pseudo[idx]);
+    }
+  }
+
+  void MoveGenerator::generatePinnedPieceMask(const Board &board)
+  {
+    u64 asQueenMoves = Attacks::queenLegalMoves(board.getAllPieces(), board.getKingSquare(board.sideToMove));
   }
 
   void MoveGenerator::generateLegalKnightMoves(const Board &board, MoveList &moveList) const

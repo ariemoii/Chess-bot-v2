@@ -23,6 +23,6 @@ int main()
   b.parsePosition(p);
   b.prettyPrint();
   MoveGenerator mg;
-  MoveList moveList = mg.generateLegalMoves(b);
+  MoveList moveList = mg.generatePseudoLegalMoves(b);
   std::cout << moveList << std::endl;
 }

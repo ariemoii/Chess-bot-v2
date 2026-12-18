@@ -2,6 +2,7 @@
 #include "Board/Move.h"
 #include "Board/Piece.h"
 #include "Helpers/FenUtil.h"
+#include "Attacks/Attacks.h"
 #include "general.h"
 
 namespace Chess
@@ -26,6 +27,29 @@ namespace Chess
       epSquare = position.enPassantSquare;
   }
 
+  bool Board::isSquareAttacked(const Coord square, const Color by) const
+  {
+    if (Attacks::pawnAttack[by][square] & (by == Color::WHITE ? bitboards[WHITE_PAWN] : bitboards[BLACK_PAWN]))
+      return true;
+
+    if (Attacks::knightLegalMoves(square) & (by == Color::WHITE ? bitboards[WHITE_KNIGHT] : bitboards[BLACK_KNIGHT]))
+      return true;
+
+    if (Attacks::rookLegalMoves(allOccupancy, square) & (by == Color::WHITE ? bitboards[WHITE_ROOK] : bitboards[BLACK_ROOK]))
+      return true;
+
+    if (Attacks::bishopLegalMoves(allOccupancy, square) & (by == Color::WHITE ? bitboards[WHITE_BISHOP] : bitboards[BLACK_BISHOP]))
+      return true;
+
+    if (Attacks::queenLegalMoves(allOccupancy, square) & (by == Color::WHITE ? bitboards[WHITE_QUEEN] : bitboards[BLACK_QUEEN]))
+      return true;
+
+    if (Attacks::kingMovement[square] & (by == Color::WHITE ? bitboards[WHITE_KING] : bitboards[BLACK_KING]))
+      return true;
+
+    return false;
+  }
+
   void Board::printBitBoard(const Piece piece) const
   {
     const u64 bitboard = bitboards[piece];
@@ -42,7 +66,7 @@ namespace Chess
     std::cout << "a b c d e f g h\n";
   }
 
-  void Board::makeMove(const Move move)
+  void Board::makeMove(const Move &move)
   {
     const Piece pieceOnFromSquare = pieceOnSquare[move.fromSquare];
     const Piece pieceOnToSquare = pieceOnSquare[move.toSquare];
@@ -51,6 +75,10 @@ namespace Chess
     removePiece(pieceOnFromSquare, move.fromSquare);
     pieceOnSquare[move.fromSquare] = Piece::PIECE_NONE;
     pieceOnSquare[move.toSquare] = pieceOnFromSquare;
+  }
+
+  void Board::unmakeMove(const Move &move)
+  {
   }
 
   void Board::prettyPrint() const

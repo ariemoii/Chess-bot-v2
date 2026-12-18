@@ -8,6 +8,8 @@
 namespace Chess
 {
 
+  // refactor this to be inside a single 32-bit integer later
+
   struct Move
   {
     Coord fromSquare = Coord::NO_SQUARE;

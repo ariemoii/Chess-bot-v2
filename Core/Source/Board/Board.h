@@ -7,6 +7,7 @@
 #include "Helpers/FenUtil.h"
 #include "Board/Move.h"
 #include "Board/Color.h"
+#include "Board/GameState.h"
 
 #include <array>
 
@@ -21,12 +22,20 @@ namespace Chess
     u64 allOccupancy = 0;
 
     std::array<Piece, 64> pieceOnSquare;
+    std::array<GameState, 1024> prevGameStates;
 
-    Coord epSquare = NO_SQUARE;
+    // half-move clock
+    int currentPly = 0;
+
+    Coord epSquare = Coord::NO_SQUARE;
+
     bool whiteCanKingsideCastle;
     bool whiteCanQueensideCastle;
     bool blackCanKingsideCastle;
     bool blackCanQueensideCastle;
+
+    Coord whiteKingSquare = Coord::NO_SQUARE;
+    Coord blackKingSquare = Coord::NO_SQUARE;
 
   public:
     Board();
@@ -35,11 +44,14 @@ namespace Chess
     Color sideToMove = Color::WHITE;
 
     // the main makeMove function. This functio assumes the move it gets is legal, and plays it on the board
-    void makeMove(const Move move);
+    void makeMove(const Move &move);
+
+    // the unmakeMove function.
+    void unmakeMove(const Move &move);
 
     void parsePosition(const PositionInfo &position);
 
-    void addPiece(Piece piece, Coord square)
+    void addPiece(const Piece piece, const Coord square)
     {
       if (piece == Piece::PIECE_NONE)
         return;
@@ -68,23 +80,25 @@ namespace Chess
       occupancyBlack &= ~mask;
     }
 
+    bool isSquareAttacked(const Coord square, const Color by) const;
+
     void prettyPrint() const;
 
     void printBitBoard(const Piece piece) const;
 
     // getters
 
-    u64 getPieceBitboard(Piece piece) const
+    u64 getPieceBitboard(const Piece piece) const
     {
       return bitboards[piece];
     }
 
-    Color getOppositeColor(Color color) const
+    Color getOppositeColor(const Color color) const
     {
       return color == Color::WHITE ? Color::BLACK : Color::WHITE;
     }
 
-    u64 getColorBitboard(Color color) const
+    u64 getColorBitboard(const Color color) const
     {
       return (color == Color::BLACK ? occupancyBlack : occupancyWhite);
     }
@@ -94,7 +108,7 @@ namespace Chess
       return allOccupancy;
     }
 
-    Piece getPieceOnSquare(Coord coord) const
+    Piece getPieceOnSquare(const Coord coord) const
     {
       if (coord < 0 || coord >= 64)
         return Piece::PIECE_NONE;
@@ -104,6 +118,11 @@ namespace Chess
     Coord getEPSquare() const
     {
       return epSquare;
+    }
+
+    Coord getKingSquare(const Color color) const
+    {
+      return color == Color::WHITE ? whiteKingSquare : blackKingSquare;
     }
   };
 

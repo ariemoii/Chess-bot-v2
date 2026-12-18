@@ -28,6 +28,11 @@ namespace Chess
       out << "]";
       return out;
     }
+
+    Move &operator[](size_t idx)
+    {
+      return moves[idx];
+    }
   };
 
 }

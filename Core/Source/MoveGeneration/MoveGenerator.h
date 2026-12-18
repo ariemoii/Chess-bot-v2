@@ -21,6 +21,9 @@ namespace Chess
       return square;
     }
 
+    u64 pinnedPieceMask = 0ULL;
+
+    void generatePinnedPieceMask(const Board &board);
     void generateLegalKnightMoves(const Board &board, MoveList &moveList) const;
     void generateLegalRookMoves(const Board &board, MoveList &moveList) const;
     void generateLegalBishopMoves(const Board &board, MoveList &moveList) const;
@@ -29,7 +32,8 @@ namespace Chess
 
   public:
     MoveGenerator() { Attacks::initialize(); }
-    MoveList generateLegalMoves(const Board &board) const;
+    MoveList generatePseudoLegalMoves(const Board &board) const;
+    MoveList generateLegalMoves(Board &board) const;
   };
 }
 
