@@ -66,15 +66,16 @@ namespace Chess
     std::cout << "a b c d e f g h\n";
   }
 
+  // handle caslting rights, en passant, everything in between.
   void Board::makeMove(const Move &move)
   {
-    const Piece pieceOnFromSquare = pieceOnSquare[move.fromSquare];
-    const Piece pieceOnToSquare = pieceOnSquare[move.toSquare];
-    addPiece(pieceOnFromSquare, move.toSquare);
-    removePiece(pieceOnToSquare, move.toSquare);
-    removePiece(pieceOnFromSquare, move.fromSquare);
-    pieceOnSquare[move.fromSquare] = Piece::PIECE_NONE;
-    pieceOnSquare[move.toSquare] = pieceOnFromSquare;
+    const Piece pieceOnFromSquare = pieceOnSquare[move.getStartSquare()];
+    const Piece pieceOnToSquare = pieceOnSquare[move.getToSquare()];
+    addPiece(pieceOnFromSquare, move.getToSquare());
+    removePiece(pieceOnToSquare, move.getToSquare());
+    removePiece(pieceOnFromSquare, move.getStartSquare());
+    pieceOnSquare[move.getStartSquare()] = Piece::PIECE_NONE;
+    pieceOnSquare[move.getToSquare()] = pieceOnFromSquare;
   }
 
   void Board::unmakeMove(const Move &move)

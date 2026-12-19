@@ -131,7 +131,7 @@ namespace Chess
       if (epAsBitboard & Attacks::pawnAttack[board.sideToMove][from])
       {
         Move epMove = Move(from, board.getEPSquare());
-        epMove.setIsEnPassant();
+        epMove.setFlags(Move::enPassantFlag);
         moveList.add(epMove);
       }
 
@@ -144,7 +144,7 @@ namespace Chess
         if ((from / 8) == homeRank && onSquareTwoInFront == Piece::PIECE_NONE)
         {
           Move doublePushMove = Move(from, from + 2 * pushOffset);
-          doublePushMove.setPawnTwoSquares();
+          doublePushMove.setFlags(Move::isPawnTwoSquareFlag);
           moveList.add(doublePushMove);
         }
       }

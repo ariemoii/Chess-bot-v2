@@ -8,73 +8,79 @@
 namespace Chess
 {
 
-  // refactor this to be inside a single 32-bit integer later
+  // refactor this to be inside a single 16-bit integer later
 
   struct Move
   {
-    Coord fromSquare = Coord::NO_SQUARE;
-    Coord toSquare = Coord::NO_SQUARE;
+
+  private:
+    unsigned short movevalue;
+
+  public:
+    // Flag values
+    static constexpr unsigned int noFlag = 0;
+    static constexpr unsigned int kingCastleFlag = 0b0001;
+    static constexpr unsigned int queenCastleFlag = 0b0011;
+    static constexpr unsigned int enPassantFlag = 0b0100;
+    static constexpr unsigned int isPawnTwoSquareFlag = 0b0101;
+
+    static constexpr unsigned int promoteQueenFlag = 0b0111;
+    static constexpr unsigned int promoteBishopFlag = 0b1000;
+    static constexpr unsigned int promoteRookFlag = 0b1001;
+    static constexpr unsigned int promoteKnightFlag = 0b1011;
+
+    // mask values
+    static constexpr unsigned int startSquareMask = 0b0000000000111111;
+    static constexpr unsigned int toSquareMask = 0b0000111111000000;
+    static constexpr unsigned int flagMask = 0b1111000000000000;
 
     Move() = default;
-
-    Move(Coord from, Coord to) : fromSquare(from), toSquare(to) {};
-
-    // kingCastleMove: bit 1
-    // queenCastleMove: bit 2
-    // promote Q: bit 3
-    // promote B: bit 4
-    // promote R: bit 5
-    // promote N: bit 6
-    // is en passant: bit 7
-    // is pawn two square move: bit 8
-    unsigned int flags = 0;
-
-    // bit masks
-    static constexpr unsigned int CASTLE_KING = 0b1;
-    static constexpr unsigned int CASTLE_QUEEN = 0b10;
-    static constexpr unsigned int PROMOTE_QUEEN = 0b100;
-    static constexpr unsigned int PROMOTE_BISHOP = 0b1000;
-    static constexpr unsigned int PROMOTE_ROOK = 0b10000;
-    static constexpr unsigned int PROMOTE_KNIGHT = 0b100000;
-    static constexpr unsigned int EN_PASSANT = 0b1000000;
-    static constexpr unsigned int PAWN_TWO_SQUARES = 0b10000000;
-    static constexpr unsigned int PROMOTION_FLAGS = 0b111100;
-
-    // setters
-    void setCastleKingMove() { flags |= CASTLE_KING; }
-    void setCastleQueenMove() { flags |= CASTLE_QUEEN; }
-    void setPromoteQueen() { flags |= PROMOTE_QUEEN; }
-    void setPromoteBishop() { flags |= PROMOTE_BISHOP; }
-    void setPromoteRook() { flags |= PROMOTE_ROOK; }
-    void setPromoteKnight() { flags |= PROMOTE_KNIGHT; }
-    void setIsEnPassant() { flags |= EN_PASSANT; }
-    void setPawnTwoSquares() { flags |= PAWN_TWO_SQUARES; }
-    void setPromotionFlags(int promFlags)
+    Move(Coord from, Coord to)
     {
-      flags &= ~PROMOTION_FLAGS;
-      flags |= promFlags;
+      setStartSquare(from);
+      setToSquare(to);
     }
 
-    // getters
-    bool isCastleKingMove() const { return flags & CASTLE_KING; }
-    bool isCastleQueenMove() const { return flags & CASTLE_QUEEN; }
-    bool isPromoteQueenMove() const { return flags & PROMOTE_QUEEN; }
-    bool isPromoteBishopMove() const { return flags & PROMOTE_BISHOP; }
-    bool isPromoteRookMove() const { return flags & PROMOTE_ROOK; }
-    bool isPromoteKnightMove() const { return flags & PROMOTE_KNIGHT; }
-    bool isEnPassantMove() const { return flags & EN_PASSANT; }
-    bool isPawnTwoSquaresForwardMove() const { return flags & PAWN_TWO_SQUARES; }
-    int getPromotionFlags() const { return flags & PROMOTION_FLAGS; }
-
-    // perhaps i need to fix this later
-    bool operator==(const Move &m) const
+    Move(Coord from, Coord to, unsigned int flags)
     {
-      return fromSquare == m.fromSquare && toSquare == m.toSquare;
+      setStartSquare(from);
+      setToSquare(to);
+      setFlags(flags);
+    }
+
+    void setFlags(unsigned int flags)
+    {
+      movevalue |= (flags << 12);
+    }
+
+    void setStartSquare(Coord startSquare)
+    {
+      movevalue |= startSquare;
+    }
+
+    void setToSquare(Coord toSquare)
+    {
+      movevalue |= (toSquare << 6);
+    }
+
+    Coord getStartSquare() const
+    {
+      return static_cast<Coord>(movevalue & startSquareMask);
+    }
+
+    Coord getToSquare() const
+    {
+      return static_cast<Coord>(movevalue & toSquareMask);
+    }
+
+    unsigned int getFlags() const
+    {
+      return movevalue & flagMask;
     }
 
     friend std::ostream &operator<<(std::ostream &out, Move &m)
     {
-      return out << m.fromSquare << ' ' << m.toSquare << (m.getPromotionFlags() ? "=Q" : "");
+      return out << m.getStartSquare() << ' ' << m.getToSquare();
     }
   };
 

@@ -22,7 +22,7 @@ namespace Chess
     u64 allOccupancy = 0;
 
     std::array<Piece, 64> pieceOnSquare;
-    std::array<GameState, 1024> prevGameStates;
+    std::array<unsigned int, 1024> prevGameStates;
 
     // half-move clock
     int currentPly = 0;
