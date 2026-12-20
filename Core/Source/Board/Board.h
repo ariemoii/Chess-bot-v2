@@ -22,17 +22,13 @@ namespace Chess
     u64 allOccupancy = 0;
 
     std::array<Piece, 64> pieceOnSquare;
-    std::array<unsigned int, 1024> prevGameStates;
+    std::array<GameState, 1024> allGameStates;
+    size_t currGameStateIdx;
 
     // half-move clock
     int currentPly = 0;
 
     Coord epSquare = Coord::NO_SQUARE;
-
-    bool whiteCanKingsideCastle;
-    bool whiteCanQueensideCastle;
-    bool blackCanKingsideCastle;
-    bool blackCanQueensideCastle;
 
     Coord whiteKingSquare = Coord::NO_SQUARE;
     Coord blackKingSquare = Coord::NO_SQUARE;
@@ -42,6 +38,8 @@ namespace Chess
     ~Board();
 
     Color sideToMove = Color::WHITE;
+
+    GameState &currGameState() { return allGameStates[currGameStateIdx]; }
 
     // the main makeMove function. This functio assumes the move it gets is legal, and plays it on the board
     void makeMove(const Move &move);

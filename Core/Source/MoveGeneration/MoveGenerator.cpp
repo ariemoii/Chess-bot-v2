@@ -37,6 +37,8 @@ namespace Chess
 
       board.unmakeMove(pseudo[idx]);
     }
+
+    return legal;
   }
 
   void MoveGenerator::generatePinnedPieceMask(const Board &board)

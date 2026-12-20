@@ -14,7 +14,6 @@ namespace Chess
   }
   Board::~Board() {}
 
-  // TODO: castle rights, en passant
   void Board::parsePosition(const PositionInfo &position)
   {
     pieceOnSquare = position.squares;
@@ -28,19 +27,19 @@ namespace Chess
 
     if (position.whiteCastleKingSide)
     {
-      whiteCanKingsideCastle = true;
+      currGameState().setCastlingRights(GameState::WHITE_KINGSIDE);
     }
     if (position.whiteCastleQueenSide)
     {
-      whiteCanQueensideCastle = true;
+      currGameState().setCastlingRights(GameState::WHITE_QUEENSIDE);
     }
     if (position.blackCastleKingSide)
     {
-      blackCanKingsideCastle = true;
+      currGameState().setCastlingRights(GameState::BLACK_KINGSIDE);
     }
     if (position.blackCastleQueenSide)
     {
-      blackCanQueensideCastle = true;
+      currGameState().setCastlingRights(GameState::BLACK_QUEENSIDE);
     }
   }
 
@@ -81,22 +80,6 @@ namespace Chess
     }
 
     std::cout << "a b c d e f g h\n";
-  }
-
-  // handle caslting rights, en passant, everything in between.
-  void Board::makeMove(const Move &move)
-  {
-    const Piece pieceOnFromSquare = pieceOnSquare[move.getStartSquare()];
-    const Piece pieceOnToSquare = pieceOnSquare[move.getToSquare()];
-    addPiece(pieceOnFromSquare, move.getToSquare());
-    removePiece(pieceOnToSquare, move.getToSquare());
-    removePiece(pieceOnFromSquare, move.getStartSquare());
-    pieceOnSquare[move.getStartSquare()] = Piece::PIECE_NONE;
-    pieceOnSquare[move.getToSquare()] = pieceOnFromSquare;
-  }
-
-  void Board::unmakeMove(const Move &move)
-  {
   }
 
   void Board::prettyPrint() const
