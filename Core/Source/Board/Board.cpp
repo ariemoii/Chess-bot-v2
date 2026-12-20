@@ -25,6 +25,23 @@ namespace Chess
 
     if (position.enPassantSquare != Coord::NO_SQUARE)
       epSquare = position.enPassantSquare;
+
+    if (position.whiteCastleKingSide)
+    {
+      whiteCanKingsideCastle = true;
+    }
+    if (position.whiteCastleQueenSide)
+    {
+      whiteCanQueensideCastle = true;
+    }
+    if (position.blackCastleKingSide)
+    {
+      blackCanKingsideCastle = true;
+    }
+    if (position.blackCastleQueenSide)
+    {
+      blackCanQueensideCastle = true;
+    }
   }
 
   bool Board::isSquareAttacked(const Coord square, const Color by) const
