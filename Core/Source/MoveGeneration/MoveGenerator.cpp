@@ -109,13 +109,14 @@ namespace Chess
     }
   }
 
-  // IMPLEMENT: handle promotion
   void MoveGenerator::generateLegalPawnMoves(const Board &board, MoveList &moveList) const
   {
     u64 pawns = (board.sideToMove == Color::WHITE) ? board.getPieceBitboard(WHITE_PAWN) : board.getPieceBitboard(BLACK_PAWN);
     u64 oppositePieces = board.getColorBitboard(board.getOppositeColor(board.sideToMove));
     // get the home rank of a pawn on a 0-7 rank board for double pawn moves
     int homeRank = (board.sideToMove == Color::WHITE) ? 1 : 6;
+    int oppRank = (board.sideToMove == Color::WHITE) ? 6 : 1;
+
     int pushDir = board.sideToMove == Color::WHITE ? 1 : -1;
     int pushOffset = pushDir * 8;
 
@@ -151,10 +152,20 @@ namespace Chess
         }
       }
 
-      // generate the final pseudo-legal moves minus promotions
+      // generate final pawn moves
       while (allPawnMoves)
       {
         Coord to = static_cast<Coord>(popLSB(allPawnMoves));
+
+        if (from / 8 == oppRank)
+        {
+          moveList.add(Move(from, to, Move::promoteQueenFlag));
+          moveList.add(Move(from, to, Move::promoteBishopFlag));
+          moveList.add(Move(from, to, Move::promoteKnightFlag));
+          moveList.add(Move(from, to, Move::promoteRookFlag));
+          continue;
+        }
+
         moveList.add(Move(from, to));
       }
     }
