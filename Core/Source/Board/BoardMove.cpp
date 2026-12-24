@@ -49,14 +49,14 @@ namespace Chess
       allGameStates[currentPly].setCastlingRights(rights & ~GameState::WHITE_KINGSIDE & ~GameState::WHITE_QUEENSIDE);
     }
 
-    // we moved kingside rook
-    if (move.getStartSquare() == kingSideRookSq)
+    // we moved or taken kingside rook
+    if (move.getStartSquare() == kingSideRookSq || move.getToSquare() == kingSideRookSq)
     {
       allGameStates[currentPly].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_KINGSIDE : GameState::BLACK_KINGSIDE));
     }
 
-    // we moved queenside rook
-    if (move.getStartSquare() == queenSideRookSq)
+    // we moved or taken queenside rook
+    if (move.getStartSquare() == queenSideRookSq || move.getToSquare() == queenSideRookSq)
     {
       allGameStates[currentPly].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_QUEENSIDE : GameState::WHITE_KINGSIDE));
     }
