@@ -2,6 +2,9 @@
 #include "Board/Move.h"
 #include "Board/Piece.h"
 
+#include <iostream>
+#include <bitset>
+
 namespace Chess
 {
   // handle caslting rights, en passant, everything in between.
@@ -14,6 +17,10 @@ namespace Chess
     removePiece(pieceOnFromSquare, move.getStartSquare());
     pieceOnSquare[move.getStartSquare()] = Piece::PIECE_NONE;
     pieceOnSquare[move.getToSquare()] = pieceOnFromSquare;
+
+    allGameStates[currentPly].setCapturedPiece(pieceOnToSquare);
+
+    std::cout << std::bitset<64>(allGameStates[currentPly].gameState) << std::endl;
   }
 
   void Board::unmakeMove(const Move &move)

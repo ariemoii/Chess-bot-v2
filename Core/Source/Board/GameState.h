@@ -8,8 +8,6 @@ namespace Chess
   class GameState
   {
   private:
-    uint32_t gameState = 0;
-
     // Masks used to preserve all other fields
     static constexpr uint32_t castlingMask = ~(0b1111u);
     static constexpr uint32_t capturedPieceMask = ~(0b11111u << 4);
@@ -19,6 +17,8 @@ namespace Chess
 
   public:
     GameState() = default;
+
+    uint32_t gameState = 0;
 
     // Castling rights (bits 0-3)
     static constexpr uint32_t WHITE_KINGSIDE = 0b0001u;
@@ -67,31 +67,26 @@ namespace Chess
 
     void setCastlingRights(uint32_t castleRights)
     {
-      gameState &= castlingMask;
       gameState |= (castleRights & ALL_CASTLING);
     }
 
     void setCapturedPiece(uint32_t capturedPiece)
     {
-      gameState &= capturedPieceMask;
       gameState |= (capturedPiece & 0b11111u) << 4;
     }
 
     void setEPSquareWhite(uint32_t EPSquareWhite)
     {
-      gameState &= EPSquareWhiteMask;
       gameState |= (EPSquareWhite & 0b111111111u) << 9;
     }
 
     void setEPSquareBlack(uint32_t EPSquareBlack)
     {
-      gameState &= EPSquareBlackMask;
       gameState |= (EPSquareBlack & 0b111111111u) << 18;
     }
 
     void setPromotionMove(uint32_t promotionTo)
     {
-      gameState &= promotionMoveMask;
       gameState |= (promotionTo & 0b1111u) << 27;
     }
   };
