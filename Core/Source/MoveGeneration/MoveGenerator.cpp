@@ -14,11 +14,11 @@ namespace Chess
   MoveList MoveGenerator::generatePseudoLegalMoves(const Board &board) const
   {
     MoveList moveList;
-    // generateLegalKnightMoves(board, moveList);
+    generateLegalKnightMoves(board, moveList);
     generateLegalRookMoves(board, moveList);
-    // generateLegalBishopMoves(board, moveList);
-    // generateLegalQueenMoves(board, moveList);
-    // generateLegalPawnMoves(board, moveList);
+    generateLegalBishopMoves(board, moveList);
+    generateLegalQueenMoves(board, moveList);
+    generateLegalPawnMoves(board, moveList);
     return moveList;
   }
 

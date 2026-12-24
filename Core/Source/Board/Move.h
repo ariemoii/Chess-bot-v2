@@ -50,16 +50,19 @@ namespace Chess
 
     void setFlags(unsigned int flags)
     {
+      movevalue &= ~flagMask;
       movevalue |= (flags << 12);
     }
 
     void setStartSquare(Coord startSquare)
     {
+      movevalue &= ~startSquareMask;
       movevalue |= startSquare;
     }
 
     void setToSquare(Coord toSquare)
     {
+      movevalue &= ~toSquareMask;
       movevalue |= (toSquare << 6);
     }
 
@@ -70,12 +73,12 @@ namespace Chess
 
     Coord getToSquare() const
     {
-      return static_cast<Coord>(movevalue & toSquareMask);
+      return static_cast<Coord>((movevalue & toSquareMask) >> 6);
     }
 
     unsigned int getFlags() const
     {
-      return movevalue & flagMask;
+      return (movevalue & flagMask) >> 12;
     }
 
     friend std::ostream &operator<<(std::ostream &out, Move &m)
