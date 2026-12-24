@@ -42,10 +42,10 @@ namespace Chess
     GameState &currGameState() { return allGameStates[currGameStateIdx]; }
 
     // the main makeMove function. This functio assumes the move it gets is legal, and plays it on the board
-    void makeMove(const Move &move);
+    void makeMove(const Move move);
 
     // the unmakeMove function.
-    void unmakeMove(const Move &move);
+    void unmakeMove(const Move move);
 
     void parsePosition(const PositionInfo &position);
 
@@ -121,6 +121,18 @@ namespace Chess
     Coord getKingSquare(const Color color) const
     {
       return color == Color::WHITE ? whiteKingSquare : blackKingSquare;
+    }
+
+    void setKingSquare(const Color color, const Coord newSquare)
+    {
+      if (color == Color::WHITE)
+      {
+        whiteKingSquare = newSquare;
+      }
+      else
+      {
+        blackKingSquare = newSquare;
+      }
     }
   };
 

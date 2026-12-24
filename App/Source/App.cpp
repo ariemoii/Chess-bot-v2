@@ -25,6 +25,6 @@ int main()
   MoveGenerator mg;
   MoveList moveList = mg.generatePseudoLegalMoves(b);
   std::cout << moveList << std::endl;
-  std::cout << moveList[0] << std::endl;
-  // b.makeMove(moveList[0]);
+  std::cout << moveList[2] << std::endl;
+  b.makeMove(moveList[2]);
 }

@@ -8,7 +8,7 @@
 namespace Chess
 {
   // handle caslting rights, en passant, everything in between.
-  void Board::makeMove(const Move &move)
+  void Board::makeMove(const Move move)
   {
     const Piece pieceOnFromSquare = pieceOnSquare[move.getStartSquare()];
     const Piece pieceOnToSquare = pieceOnSquare[move.getToSquare()];
@@ -19,11 +19,15 @@ namespace Chess
     pieceOnSquare[move.getToSquare()] = pieceOnFromSquare;
 
     allGameStates[currentPly].setCapturedPiece(pieceOnToSquare);
+    allGameStates[currentPly].playedMove = move;
 
-    std::cout << std::bitset<64>(allGameStates[currentPly].gameState) << std::endl;
+    if (pieceOnFromSquare == Piece::BLACK_KING || pieceOnFromSquare == Piece::WHITE_KING)
+    {
+      setKingSquare(sideToMove, move.getToSquare());
+    }
   }
 
-  void Board::unmakeMove(const Move &move)
+  void Board::unmakeMove(const Move move)
   {
   }
 

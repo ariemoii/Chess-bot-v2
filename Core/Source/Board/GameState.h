@@ -2,6 +2,9 @@
 #define GAMESTATE_H_INCLUDED
 
 #include <cstdint>
+#include "Board/Piece.h"
+#include "Board/Coord.h"
+#include "Board/Move.h"
 
 namespace Chess
 {
@@ -19,6 +22,7 @@ namespace Chess
     GameState() = default;
 
     uint32_t gameState = 0;
+    Move playedMove = Move(Coord::NO_SQUARE, Coord::NO_SQUARE);
 
     // Castling rights (bits 0-3)
     static constexpr uint32_t WHITE_KINGSIDE = 0b0001u;
@@ -45,49 +49,59 @@ namespace Chess
       return gameState & mask;
     }
 
-    uint32_t getCapturedPiece(uint32_t mask = CAPTURED_PIECE_MASK) const
+    Piece getCapturedPiece(uint32_t mask = CAPTURED_PIECE_MASK) const
     {
-      return (gameState & mask) >> 4;
+      return static_cast<Piece>((gameState & mask) >> 4);
     }
 
-    uint32_t getEPSquareWhite(uint32_t mask = EP_WHITE_MASK) const
+    Coord getEPSquareWhite(uint32_t mask = EP_WHITE_MASK) const
     {
-      return (gameState & mask) >> 9;
+      return static_cast<Coord>((gameState & mask) >> 9);
     }
 
-    uint32_t getEPSquareBlack(uint32_t mask = EP_BLACK_MASK) const
+    Coord getEPSquareBlack(uint32_t mask = EP_BLACK_MASK) const
     {
-      return (gameState & mask) >> 18;
+      return static_cast<Coord>((gameState & mask) >> 18);
     }
 
-    uint32_t getPromotionMove(uint32_t mask = PROMOTION_MASK) const
+    Coord getPromotionMove(uint32_t mask = PROMOTION_MASK) const
     {
-      return (gameState & mask) >> 27;
+      return static_cast<Coord>((gameState & mask) >> 27);
     }
 
     void setCastlingRights(uint32_t castleRights)
     {
+      gameState &= ~castlingMask;
       gameState |= (castleRights & ALL_CASTLING);
     }
 
-    void setCapturedPiece(uint32_t capturedPiece)
+    void setCapturedPiece(Piece capturedPiece)
     {
+      gameState &= ~capturedPieceMask;
       gameState |= (capturedPiece & 0b11111u) << 4;
     }
 
-    void setEPSquareWhite(uint32_t EPSquareWhite)
+    void setEPSquareWhite(Coord EPSquareWhite)
     {
+      gameState &= ~EPSquareWhiteMask;
       gameState |= (EPSquareWhite & 0b111111111u) << 9;
     }
 
-    void setEPSquareBlack(uint32_t EPSquareBlack)
+    void setEPSquareBlack(Coord EPSquareBlack)
     {
+      gameState &= ~EPSquareBlackMask;
       gameState |= (EPSquareBlack & 0b111111111u) << 18;
     }
 
     void setPromotionMove(uint32_t promotionTo)
     {
+      gameState &= ~promotionMoveMask;
       gameState |= (promotionTo & 0b1111u) << 27;
+    }
+
+    void setMove(Move move)
+    {
+      playedMove = move;
     }
   };
 }
