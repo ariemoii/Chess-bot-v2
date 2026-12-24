@@ -31,4 +31,35 @@ namespace Chess
   {
   }
 
+  void Board::handleCastling(const Move move, const Piece pieceMoved)
+  {
+    uint32_t rights = allGameStates[currentPly].getCastlingRights();
+    const int kingSideRookSq = (sideToMove == Color::WHITE) ? 7 : 63;
+    const int queenSideRookSq = (sideToMove == Color::WHITE) ? 0 : 56;
+
+    // we moved the black king
+    if (pieceMoved == Piece::BLACK_KING)
+    {
+      allGameStates[currentPly].setCastlingRights(rights & ~GameState::BLACK_KINGSIDE & ~GameState::BLACK_QUEENSIDE);
+    }
+
+    // we moved the white king
+    if (pieceMoved == Piece::WHITE_KING)
+    {
+      allGameStates[currentPly].setCastlingRights(rights & ~GameState::WHITE_KINGSIDE & ~GameState::WHITE_QUEENSIDE);
+    }
+
+    // we moved kingside rook
+    if (move.getStartSquare() == kingSideRookSq)
+    {
+      allGameStates[currentPly].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_KINGSIDE : GameState::BLACK_KINGSIDE));
+    }
+
+    // we moved queenside rook
+    if (move.getStartSquare() == queenSideRookSq)
+    {
+      allGameStates[currentPly].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_QUEENSIDE : GameState::WHITE_KINGSIDE));
+    }
+  }
+
 }

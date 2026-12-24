@@ -33,6 +33,8 @@ namespace Chess
     Coord whiteKingSquare = Coord::NO_SQUARE;
     Coord blackKingSquare = Coord::NO_SQUARE;
 
+    void handleCastling(const Move move, const Piece pieceMoved);
+
   public:
     Board();
     ~Board();
