@@ -60,6 +60,20 @@ namespace Chess
     {
       allGameStates[currentPly].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_QUEENSIDE : GameState::WHITE_KINGSIDE));
     }
+
+    // we have castled kingside
+    if (move.getFlags() == Move::kingCastleFlag)
+    {
+      addPiece((isWhiteToMove() ? Piece::WHITE_ROOK : Piece::BLACK_ROOK), static_cast<Coord>(isWhiteToMove() ? Coord::f1 : Coord::f8));
+      removePiece((isWhiteToMove() ? Piece::WHITE_ROOK : Piece::BLACK_ROOK), static_cast<Coord>(kingSideRookSq));
+    }
+
+    // we have castled queenside
+    if (move.getFlags() == Move::queenCastleFlag)
+    {
+      addPiece(isWhiteToMove() ? Piece::WHITE_ROOK : Piece::BLACK_ROOK, static_cast<Coord>(isWhiteToMove() ? Coord::d1 : Coord::d8));
+      removePiece(isWhiteToMove() ? Piece::WHITE_ROOK : Piece::BLACK_ROOK, static_cast<Coord>(queenSideRookSq));
+    }
   }
 
 }

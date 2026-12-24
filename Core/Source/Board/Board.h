@@ -51,6 +51,11 @@ namespace Chess
 
     void parsePosition(const PositionInfo &position);
 
+    bool isWhiteToMove()
+    {
+      return (sideToMove == Color::WHITE);
+    }
+
     void addPiece(const Piece piece, const Coord square)
     {
       if (piece == Piece::PIECE_NONE)
