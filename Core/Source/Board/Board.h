@@ -34,6 +34,7 @@ namespace Chess
     Coord blackKingSquare = Coord::NO_SQUARE;
 
     void handleCastling(const Move move, const Piece pieceMoved);
+    void handlePawnMoves(const Move move);
 
   public:
     Board();
@@ -122,7 +123,7 @@ namespace Chess
 
     Coord getEPSquare() const
     {
-      return epSquare;
+      return allGameStates[currentPly].getEPSquare();
     }
 
     Coord getKingSquare(const Color color) const

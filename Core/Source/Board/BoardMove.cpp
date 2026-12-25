@@ -76,4 +76,46 @@ namespace Chess
     }
   }
 
+  void Board::handlePawnMoves(const Move move)
+  {
+    const Coord squareBehindPawn = static_cast<Coord>(isWhiteToMove() ? move.getToSquare() - 8 : move.getToSquare() + 8);
+
+    if (move.getFlags() == Move::isPawnTwoSquareFlag)
+    {
+      // we've created an en passant oppertunity
+      allGameStates[currentPly].setEPSquare(squareBehindPawn);
+    }
+    else
+    {
+      allGameStates[currentPly].setEPSquare(Coord::NO_SQUARE);
+    }
+
+    if (move.getFlags() == Move::enPassantFlag)
+    {
+      // we've played en passant
+      removePiece((isWhiteToMove() ? Piece::BLACK_PAWN : Piece::WHITE_PAWN), squareBehindPawn);
+    }
+
+    // handle promotion
+    switch (move.getFlags())
+    {
+    case Move::promoteBishopFlag:
+      addPiece((isWhiteToMove() ? WHITE_BISHOP : BLACK_BISHOP), move.getToSquare());
+      removePiece((isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN), move.getToSquare());
+      break;
+    case Move::promoteKnightFlag:
+      addPiece((isWhiteToMove() ? WHITE_KNIGHT : BLACK_KNIGHT), move.getToSquare());
+      removePiece((isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN), move.getToSquare());
+      break;
+    case Move::promoteQueenFlag:
+      addPiece((isWhiteToMove() ? WHITE_QUEEN : BLACK_QUEEN), move.getToSquare());
+      removePiece((isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN), move.getToSquare());
+      break;
+    case Move::promoteRookFlag:
+      addPiece((isWhiteToMove() ? WHITE_ROOK : BLACK_ROOK), move.getToSquare());
+      removePiece((isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN), move.getToSquare());
+      break;
+    }
+  }
+
 }
