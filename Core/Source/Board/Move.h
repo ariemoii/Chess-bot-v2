@@ -76,6 +76,12 @@ namespace Chess
       return static_cast<Coord>((movevalue & toSquareMask) >> 6);
     }
 
+    // rather slow function, prefer looping over bishop, queen, knight, rook, etc
+    bool isPromotionMove() const
+    {
+      return (getFlags() == Move::promoteBishopFlag || getFlags() == Move::promoteRookFlag || getFlags() == Move::promoteQueenFlag || getFlags() == Move::promoteKnightFlag);
+    }
+
     unsigned int getFlags() const
     {
       return (movevalue & flagMask) >> 12;

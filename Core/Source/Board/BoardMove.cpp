@@ -25,10 +25,75 @@ namespace Chess
     {
       setKingSquare(sideToMove, move.getToSquare());
     }
+
+    handleCastling(move, pieceOnFromSquare);
+
+    handlePawnMoves(move);
+
+    sideToMove = isWhiteToMove() ? Color::BLACK : Color::WHITE;
+
+    currentPly++;
   }
 
   void Board::unmakeMove(const Move move)
   {
+    if (!currentPly)
+    {
+      std::cout << "Tried to unmake move when none have been played\n";
+      return;
+    }
+
+    currentPly--;
+
+    sideToMove = isWhiteToMove() ? Color::BLACK : Color::WHITE;
+
+    const Move lastMove = allGameStates[currentPly].playedMove;
+    const GameState &gameStateThen = allGameStates[currentPly];
+
+    const Piece capturedPiece = gameStateThen.getCapturedPiece();
+    const Piece pieceOnFromSquare = pieceOnSquare[lastMove.getToSquare()];
+
+    // unplay last move
+    addPiece(pieceOnFromSquare, lastMove.getStartSquare());
+    removePiece(pieceOnFromSquare, lastMove.getToSquare());
+    addPiece(capturedPiece, lastMove.getToSquare());
+
+    // if promoted, place pawn back instead of promoted piece
+    if (lastMove.isPromotionMove())
+    {
+      removePiece(pieceOnFromSquare, lastMove.getStartSquare());
+      addPiece(isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN, lastMove.getStartSquare());
+    }
+
+    const Piece rook = isWhiteToMove() ? WHITE_ROOK : BLACK_ROOK;
+
+    switch (lastMove.getFlags())
+    {
+    case Move::enPassantFlag:
+      const Coord squareBehindPawn = static_cast<Coord>(isWhiteToMove() ? gameStateThen.getEPSquare() - 8 : gameStateThen.getEPSquare() + 8);
+      const Piece pawn = isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN;
+      addPiece(pawn, squareBehindPawn);
+      break;
+
+    case Move::kingCastleFlag:
+      removePiece(rook, lastMove.getStartSquare() + 1);
+      addPiece(rook, lastMove.getStartSquare() + 3);
+      break;
+
+    case Move::queenCastleFlag:
+      removePiece(rook, lastMove.getStartSquare() - 1);
+      addPiece(rook, lastMove.getStartSquare() - 4);
+    }
+
+    if (pieceOnFromSquare == WHITE_KING)
+    {
+      whiteKingSquare = lastMove.getStartSquare();
+    }
+    else if (pieceOnFromSquare == BLACK_KING)
+    {
+
+      blackKingSquare = lastMove.getStartSquare();
+    }
   }
 
   void Board::handleCastling(const Move move, const Piece pieceMoved)
@@ -117,5 +182,4 @@ namespace Chess
       break;
     }
   }
-
 }
