@@ -18,12 +18,12 @@ namespace Chess
     NO_SQUARE
     };
   // clang-format on
-  Coord operator+(Coord from, int offset)
+  inline Coord operator+(Coord from, int offset)
   {
     return static_cast<Coord>(static_cast<int>(from) + offset);
   }
 
-  Coord operator-(Coord from, int offset)
+  inline Coord operator-(Coord from, int offset)
   {
     return static_cast<Coord>(static_cast<int>(from) + offset);
   }

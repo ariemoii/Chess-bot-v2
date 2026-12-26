@@ -19,6 +19,14 @@ namespace Chess
     pieceOnSquare = position.squares;
     for (int sq = 0; sq < pieceOnSquare.size(); sq++)
     {
+      if (pieceOnSquare[sq] == Piece::WHITE_KING)
+      {
+        whiteKingSquare = static_cast<Coord>(sq);
+      }
+      if (pieceOnSquare[sq] == Piece::BLACK_KING)
+      {
+        blackKingSquare = static_cast<Coord>(sq);
+      }
       addPiece(pieceOnSquare[sq], static_cast<Coord>(sq));
     }
 
@@ -41,6 +49,9 @@ namespace Chess
     {
       currGameState().setCastlingRights(GameState::BLACK_QUEENSIDE);
     }
+
+    sideToMove = position.isWhiteToMove ? Color::WHITE : Color::BLACK;
+    currentPly = position.fullMoveClock * 2 + (sideToMove == Color::BLACK ? 1 : 0);
   }
 
   bool Board::isSquareAttacked(const Coord square, const Color by) const

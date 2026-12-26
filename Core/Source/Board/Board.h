@@ -23,7 +23,6 @@ namespace Chess
 
     std::array<Piece, 64> pieceOnSquare;
     std::array<GameState, 1024> allGameStates;
-    size_t currGameStateIdx;
 
     // half-move clock
     int currentPly = 0;
@@ -42,7 +41,7 @@ namespace Chess
 
     Color sideToMove = Color::WHITE;
 
-    GameState &currGameState() { return allGameStates[currGameStateIdx]; }
+    GameState &currGameState() { return allGameStates[currentPly]; }
 
     // the main makeMove function. This functio assumes the move it gets is legal, and plays it on the board
     void makeMove(const Move move);

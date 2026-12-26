@@ -70,19 +70,23 @@ namespace Chess
     switch (lastMove.getFlags())
     {
     case Move::enPassantFlag:
+    {
       const Coord squareBehindPawn = static_cast<Coord>(isWhiteToMove() ? gameStateThen.getEPSquare() - 8 : gameStateThen.getEPSquare() + 8);
       const Piece pawn = isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN;
       addPiece(pawn, squareBehindPawn);
       break;
-
+    }
     case Move::kingCastleFlag:
+    {
       removePiece(rook, lastMove.getStartSquare() + 1);
       addPiece(rook, lastMove.getStartSquare() + 3);
       break;
-
+    }
     case Move::queenCastleFlag:
+    {
       removePiece(rook, lastMove.getStartSquare() - 1);
       addPiece(rook, lastMove.getStartSquare() - 4);
+    }
     }
 
     if (pieceOnFromSquare == WHITE_KING)

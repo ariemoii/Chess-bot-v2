@@ -25,15 +25,20 @@ namespace Chess
   MoveList MoveGenerator::generateLegalMoves(Board &board) const
   {
     MoveList pseudo = generatePseudoLegalMoves(board);
+    // std::cout << "generated pseudolegalmoves, count = " << pseudo.count << std::endl;
     MoveList legal;
 
-    for (size_t idx = 0; idx < legal.count; ++idx)
+    for (size_t idx = 0; idx < pseudo.count; ++idx)
     {
+      // std::cout << "trying move " << pseudo[idx] << std::endl;
       board.makeMove(pseudo[idx]);
-      if (!board.isSquareAttacked(board.getKingSquare(board.sideToMove), board.getOppositeColor(board.sideToMove)))
+      // std::cout << "survived makemove" << std::endl;
+      if (!board.isSquareAttacked(board.getKingSquare(board.getOppositeColor(board.sideToMove)), board.sideToMove))
       {
         legal.add(pseudo[idx]);
       }
+
+      // std::cout << "unmaking move" << std::endl;
 
       board.unmakeMove(pseudo[idx]);
     }
