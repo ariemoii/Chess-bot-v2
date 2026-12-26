@@ -23,6 +23,7 @@ int main()
   b.parsePosition(p);
   b.prettyPrint();
   MoveGenerator mg;
-  MoveList moveList = mg.generateLegalMoves(b);
+  MoveList moveList;
+  mg.generateLegalMoves(b, moveList);
   std::cout << "Num moves = " << moveList.count << std::endl;
 }

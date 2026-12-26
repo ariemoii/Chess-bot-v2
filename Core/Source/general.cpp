@@ -27,4 +27,15 @@ namespace Chess
     bitboard |= (1ULL << square);
   }
 
+  std::string intToSquare(int square)
+  {
+    char file, rank;
+    rank = square / 8 + '1';
+    file = square % 8 + 'a';
+    std::string returning;
+    returning.push_back(file);
+    returning.push_back(rank);
+    return returning;
+  }
+
 }

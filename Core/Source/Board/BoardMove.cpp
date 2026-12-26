@@ -35,7 +35,7 @@ namespace Chess
     currentPly++;
   }
 
-  void Board::unmakeMove(const Move move)
+  void Board::unmakeLastMove()
   {
     if (!currentPly)
     {

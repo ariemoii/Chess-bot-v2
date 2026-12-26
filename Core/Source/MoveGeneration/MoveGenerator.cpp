@@ -11,23 +11,21 @@
 
 namespace Chess
 {
-  MoveList MoveGenerator::generatePseudoLegalMoves(const Board &board) const
+  void MoveGenerator::generatePseudoLegalMoves(const Board &board, MoveList &list) const
   {
-    MoveList moveList;
-    generateLegalKnightMoves(board, moveList);
-    generateLegalRookMoves(board, moveList);
-    generateLegalBishopMoves(board, moveList);
-    generateLegalQueenMoves(board, moveList);
-    generateLegalPawnMoves(board, moveList);
-    return moveList;
+    generateLegalKnightMoves(board, list);
+    generateLegalRookMoves(board, list);
+    generateLegalBishopMoves(board, list);
+    generateLegalQueenMoves(board, list);
+    generateLegalPawnMoves(board, list);
   }
 
-  MoveList MoveGenerator::generateLegalMoves(Board &board) const
+  void MoveGenerator::generateLegalMoves(Board &board, MoveList &list) const
   {
-    MoveList pseudo = generatePseudoLegalMoves(board);
-    // std::cout << "generated pseudolegalmoves, count = " << pseudo.count << std::endl;
-    MoveList legal;
 
+    MoveList pseudo;
+    generatePseudoLegalMoves(board, pseudo);
+    // std::cout << "generated pseudolegalmoves, count = " << pseudo.count << std::endl;
     for (size_t idx = 0; idx < pseudo.count; ++idx)
     {
       // std::cout << "trying move " << pseudo[idx] << std::endl;
@@ -35,15 +33,13 @@ namespace Chess
       // std::cout << "survived makemove" << std::endl;
       if (!board.isSquareAttacked(board.getKingSquare(board.getOppositeColor(board.sideToMove)), board.sideToMove))
       {
-        legal.add(pseudo[idx]);
+        list.add(pseudo[idx]);
       }
 
       // std::cout << "unmaking move" << std::endl;
 
-      board.unmakeMove(pseudo[idx]);
+      board.unmakeLastMove();
     }
-
-    return legal;
   }
 
   void MoveGenerator::generatePinnedPieceMask(const Board &board)

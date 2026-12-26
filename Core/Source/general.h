@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <iostream>
+#include <string>
 
 typedef uint64_t u64;
 
@@ -13,5 +14,6 @@ namespace Chess
 
   void setBit(int square, u64 &bitboard);
 
+  std::string intToSquare(int square);
 }
 #endif

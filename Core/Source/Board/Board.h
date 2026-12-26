@@ -46,8 +46,8 @@ namespace Chess
     // the main makeMove function. This functio assumes the move it gets is legal, and plays it on the board
     void makeMove(const Move move);
 
-    // the unmakeMove function.
-    void unmakeMove(const Move move);
+    // the unmakeLastMove function.
+    void unmakeLastMove();
 
     void parsePosition(const PositionInfo &position);
 

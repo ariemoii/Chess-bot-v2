@@ -32,8 +32,8 @@ namespace Chess
 
   public:
     MoveGenerator() { Attacks::initialize(); }
-    MoveList generatePseudoLegalMoves(const Board &board) const;
-    MoveList generateLegalMoves(Board &board) const;
+    void generatePseudoLegalMoves(const Board &board, MoveList &list) const;
+    void generateLegalMoves(Board &board, MoveList &list) const;
   };
 }
 
