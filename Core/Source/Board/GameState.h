@@ -71,19 +71,21 @@ namespace Chess
 
     void setCastlingRights(uint32_t castleRights)
     {
-      gameState &= ~castlingMask;
+      gameState &= castlingMask;
       gameState |= (castleRights & ALL_CASTLING);
     }
 
     void setCapturedPiece(Piece capturedPiece)
     {
-      gameState &= ~capturedPieceMask;
+      gameState &= capturedPieceMask;
+      if (capturedPiece == 0)
+        capturedPiece = Piece::PIECE_NONE;
       gameState |= (capturedPiece & 0b11111u) << 4;
     }
 
     void setEPSquare(Coord EPSquare)
     {
-      gameState &= ~EPSquareMask;
+      gameState &= EPSquareMask;
       gameState |= (EPSquare & 0b111111111u) << 9;
     }
 
@@ -95,7 +97,7 @@ namespace Chess
 
     void setPromotionMove(uint32_t promotionTo)
     {
-      gameState &= ~promotionMoveMask;
+      gameState &= promotionMoveMask;
       gameState |= (promotionTo & 0b1111u) << 27;
     }
 

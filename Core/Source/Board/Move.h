@@ -14,7 +14,7 @@ namespace Chess
   {
 
   private:
-    unsigned short movevalue;
+    unsigned short movevalue = 0;
 
   public:
     // Flag values

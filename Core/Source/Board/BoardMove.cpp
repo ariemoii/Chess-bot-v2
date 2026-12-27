@@ -10,15 +10,16 @@ namespace Chess
   // handle caslting rights, en passant, everything in between.
   void Board::makeMove(const Move move)
   {
+    allGameStates[currentPly + 1] = allGameStates[currentPly];
     const Piece pieceOnFromSquare = pieceOnSquare[move.getStartSquare()];
     const Piece pieceOnToSquare = pieceOnSquare[move.getToSquare()];
-    addPiece(pieceOnFromSquare, move.getToSquare());
     removePiece(pieceOnToSquare, move.getToSquare());
     removePiece(pieceOnFromSquare, move.getStartSquare());
+    addPiece(pieceOnFromSquare, move.getToSquare());
     pieceOnSquare[move.getStartSquare()] = Piece::PIECE_NONE;
     pieceOnSquare[move.getToSquare()] = pieceOnFromSquare;
-
     allGameStates[currentPly].setCapturedPiece(pieceOnToSquare);
+
     allGameStates[currentPly].playedMove = move;
 
     if (pieceOnFromSquare == Piece::BLACK_KING || pieceOnFromSquare == Piece::WHITE_KING)
@@ -43,9 +44,9 @@ namespace Chess
       return;
     }
 
-    currentPly--;
-
     sideToMove = isWhiteToMove() ? Color::BLACK : Color::WHITE;
+
+    currentPly--;
 
     const Move lastMove = allGameStates[currentPly].playedMove;
     const GameState &gameStateThen = allGameStates[currentPly];
@@ -54,9 +55,12 @@ namespace Chess
     const Piece pieceOnFromSquare = pieceOnSquare[lastMove.getToSquare()];
 
     // unplay last move
-    addPiece(pieceOnFromSquare, lastMove.getStartSquare());
     removePiece(pieceOnFromSquare, lastMove.getToSquare());
+    addPiece(pieceOnFromSquare, lastMove.getStartSquare());
     addPiece(capturedPiece, lastMove.getToSquare());
+
+    pieceOnSquare[lastMove.getStartSquare()] = pieceOnFromSquare;
+    pieceOnSquare[lastMove.getToSquare()] = capturedPiece;
 
     // if promoted, place pawn back instead of promoted piece
     if (lastMove.isPromotionMove())
@@ -71,8 +75,8 @@ namespace Chess
     {
     case Move::enPassantFlag:
     {
-      const Coord squareBehindPawn = static_cast<Coord>(isWhiteToMove() ? gameStateThen.getEPSquare() - 8 : gameStateThen.getEPSquare() + 8);
-      const Piece pawn = isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN;
+      const Coord squareBehindPawn = static_cast<Coord>(isWhiteToMove() ? lastMove.getToSquare() - 8 : lastMove.getToSquare() + 8);
+      const Piece pawn = isWhiteToMove() ? BLACK_PAWN : WHITE_PAWN;
       addPiece(pawn, squareBehindPawn);
       break;
     }
@@ -127,7 +131,7 @@ namespace Chess
     // we moved or taken queenside rook
     if (move.getStartSquare() == queenSideRookSq || move.getToSquare() == queenSideRookSq)
     {
-      allGameStates[currentPly].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_QUEENSIDE : GameState::WHITE_KINGSIDE));
+      allGameStates[currentPly].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_QUEENSIDE : GameState::BLACK_QUEENSIDE));
     }
 
     // we have castled kingside
@@ -169,20 +173,20 @@ namespace Chess
     switch (move.getFlags())
     {
     case Move::promoteBishopFlag:
-      addPiece((isWhiteToMove() ? WHITE_BISHOP : BLACK_BISHOP), move.getToSquare());
       removePiece((isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN), move.getToSquare());
+      addPiece((isWhiteToMove() ? WHITE_BISHOP : BLACK_BISHOP), move.getToSquare());
       break;
     case Move::promoteKnightFlag:
-      addPiece((isWhiteToMove() ? WHITE_KNIGHT : BLACK_KNIGHT), move.getToSquare());
       removePiece((isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN), move.getToSquare());
+      addPiece((isWhiteToMove() ? WHITE_KNIGHT : BLACK_KNIGHT), move.getToSquare());
       break;
     case Move::promoteQueenFlag:
-      addPiece((isWhiteToMove() ? WHITE_QUEEN : BLACK_QUEEN), move.getToSquare());
       removePiece((isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN), move.getToSquare());
+      addPiece((isWhiteToMove() ? WHITE_QUEEN : BLACK_QUEEN), move.getToSquare());
       break;
     case Move::promoteRookFlag:
-      addPiece((isWhiteToMove() ? WHITE_ROOK : BLACK_ROOK), move.getToSquare());
       removePiece((isWhiteToMove() ? WHITE_PAWN : BLACK_PAWN), move.getToSquare());
+      addPiece((isWhiteToMove() ? WHITE_ROOK : BLACK_ROOK), move.getToSquare());
       break;
     }
   }

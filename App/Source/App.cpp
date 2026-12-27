@@ -15,7 +15,7 @@ int main()
 {
   Attacks::initialize();
 
-  PositionInfo p = parseFen();
+  PositionInfo p = parseFen("rnbqkbnr/p1pppppp/8/1p6/8/N7/PPPPPPPP/R1BQKBNR w KQkq - 0 1");
   p.printInfo();
 
   std::cout << "\n\n";
@@ -25,5 +25,15 @@ int main()
   MoveGenerator mg;
   MoveList moveList;
   mg.generateLegalMoves(b, moveList);
+
+  b.prettyPrint();
+
+  // std::cout << moveList[2] << std::endl;
+
+  // b.makeMove(moveList[2]);
+  // b.prettyPrint();
+  // b.unmakeLastMove();
+  // b.prettyPrint();
+
   std::cout << "Num moves = " << moveList.count << std::endl;
 }

@@ -75,6 +75,8 @@ namespace Chess
 
     void removePiece(const Piece piece, const Coord square)
     {
+      if (piece == Piece::PIECE_NONE)
+        return;
       const u64 mask = 1ULL << square;
 
       pieceOnSquare[square] = Piece::PIECE_NONE;

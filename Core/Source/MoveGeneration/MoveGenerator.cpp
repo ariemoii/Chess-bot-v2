@@ -28,7 +28,6 @@ namespace Chess
     // std::cout << "generated pseudolegalmoves, count = " << pseudo.count << std::endl;
     for (size_t idx = 0; idx < pseudo.count; ++idx)
     {
-      // std::cout << "trying move " << pseudo[idx] << std::endl;
       board.makeMove(pseudo[idx]);
       // std::cout << "survived makemove" << std::endl;
       if (!board.isSquareAttacked(board.getKingSquare(board.getOppositeColor(board.sideToMove)), board.sideToMove))
