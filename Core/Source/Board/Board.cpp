@@ -56,7 +56,7 @@ namespace Chess
 
   bool Board::isSquareAttacked(const Coord square, const Color by) const
   {
-    if (Attacks::pawnAttack[by][square] & (by == Color::WHITE ? bitboards[WHITE_PAWN] : bitboards[BLACK_PAWN]))
+    if (Attacks::pawnAttack[getOppositeColor(by)][square] & (by == Color::WHITE ? bitboards[WHITE_PAWN] : bitboards[BLACK_PAWN]))
       return true;
 
     if (Attacks::knightLegalMoves(square) & (by == Color::WHITE ? bitboards[WHITE_KNIGHT] : bitboards[BLACK_KNIGHT]))

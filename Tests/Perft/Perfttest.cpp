@@ -73,8 +73,13 @@ int readDepth(int argc, char *argv[])
 int main(int argc, char *argv[])
 {
   Attacks::initialize();
-  PositionInfo p = parseFen("rnbqkbnr/1ppppppp/p7/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2");
+  PositionInfo p = parseFen();
   board.parsePosition(p);
+  // board.makeMove(Move(Coord::d2, Coord::d3));
+  // board.makeMove(Move(Coord::b7, Coord::b5, Move::isPawnTwoSquareFlag));
+  // board.makeMove(Move(Coord::e1, Coord::d2));
+  // board.makeMove(Move(Coord::b5, Coord::b4));
+  board.prettyPrint();
   auto start = std::chrono::high_resolution_clock::now();
   int depth = readDepth(argc, argv);
   int numPos = runPerft(depth, depth);

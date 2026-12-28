@@ -10,7 +10,7 @@ namespace Chess
   // handle caslting rights, en passant, everything in between.
   void Board::makeMove(const Move move)
   {
-    allGameStates[currentPly + 1] = allGameStates[currentPly];
+    // allGameStates[currentPly + 1] = allGameStates[currentPly];
     const Piece pieceOnFromSquare = pieceOnSquare[move.getStartSquare()];
     const Piece pieceOnToSquare = pieceOnSquare[move.getToSquare()];
     removePiece(pieceOnToSquare, move.getToSquare());

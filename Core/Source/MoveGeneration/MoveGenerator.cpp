@@ -190,7 +190,6 @@ namespace Chess
 
     // castling moves
     uint32_t castlingRights = board.currGameState().getCastlingRights();
-    std::cout << "rights = " << std::bitset<4>(castlingRights) << std::endl;
     if (board.sideToMove == Color::BLACK)
     {
       if (castlingRights & GameState::BLACK_KINGSIDE &&
@@ -204,7 +203,7 @@ namespace Chess
       if (castlingRights & GameState::BLACK_QUEENSIDE &&
           board.getPieceOnSquare(Coord::d8) == Piece::PIECE_NONE &&
           board.getPieceOnSquare(Coord::c8) == Piece::PIECE_NONE &&
-          !board.isSquareAttacked(Coord::d8, board.getOppositeColor(board.sideToMove)))
+          !board.isSquareAttacked(Coord::d8, Color::WHITE))
       {
         Move castlingMove = Move(Coord::e8, Coord::c8);
         castlingMove.setFlags(Move::queenCastleFlag);
@@ -217,7 +216,7 @@ namespace Chess
       if (castlingRights & GameState::WHITE_KINGSIDE &&
           board.getPieceOnSquare(Coord::f1) == Piece::PIECE_NONE &&
           board.getPieceOnSquare(Coord::g1) == Piece::PIECE_NONE &&
-          !board.isSquareAttacked(Coord::f1, board.getOppositeColor(board.sideToMove)))
+          !board.isSquareAttacked(Coord::f1, Color::BLACK))
       {
         Move castlingMove = Move(Coord::e1, Coord::g1);
         castlingMove.setFlags(Move::kingCastleFlag);

@@ -35,5 +35,7 @@ int main()
   // b.unmakeLastMove();
   // b.prettyPrint();
 
+  printBitBoard(Attacks::pawnAttack[Color::BLACK][Coord::b4]);
+
   std::cout << "Num moves = " << moveList.count << std::endl;
 }
