@@ -29,6 +29,7 @@ namespace Chess
     void generateLegalBishopMoves(const Board &board, MoveList &moveList) const;
     void generateLegalQueenMoves(const Board &board, MoveList &moveList) const;
     void generateLegalPawnMoves(const Board &board, MoveList &moveList) const;
+    void generateLegalKingMoves(const Board &board, MoveList &moveList) const;
 
   public:
     MoveGenerator() { Attacks::initialize(); }

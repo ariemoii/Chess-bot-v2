@@ -5,9 +5,12 @@
 #include "Board/Piece.h"
 #include "Board/Coord.h"
 #include "Board/Move.h"
+#include "Board/GameState.h"
 
 #include "general.h"
 #include "Helpers/Bitboard.h"
+
+#include <bitset>
 
 namespace Chess
 {
@@ -18,6 +21,7 @@ namespace Chess
     generateLegalBishopMoves(board, list);
     generateLegalQueenMoves(board, list);
     generateLegalPawnMoves(board, list);
+    generateLegalKingMoves(board, list);
   }
 
   void MoveGenerator::generateLegalMoves(Board &board, MoveList &list) const
@@ -167,6 +171,66 @@ namespace Chess
         }
 
         moveList.add(Move(from, to));
+      }
+    }
+  }
+
+  void MoveGenerator::generateLegalKingMoves(const Board &board, MoveList &moveList) const
+  {
+    Coord from = board.getKingSquare(board.sideToMove);
+    u64 kingMoves = Attacks::kingMovement[from];
+
+    // regular moves
+    while (kingMoves)
+    {
+      Coord to = static_cast<Coord>(popLSB(kingMoves));
+      if (board.getPieceOnSquare(to) == Piece::PIECE_NONE)
+        moveList.add(Move(from, to));
+    }
+
+    // castling moves
+    uint32_t castlingRights = board.currGameState().getCastlingRights();
+    std::cout << "rights = " << std::bitset<4>(castlingRights) << std::endl;
+    if (board.sideToMove == Color::BLACK)
+    {
+      if (castlingRights & GameState::BLACK_KINGSIDE &&
+          board.getPieceOnSquare(Coord::f8) == Piece::PIECE_NONE &&
+          board.getPieceOnSquare(Coord::g8) == Piece::PIECE_NONE &&
+          !board.isSquareAttacked(Coord::f8, board.getOppositeColor(board.sideToMove)))
+      {
+        Move castlingMove = Move(Coord::e8, Coord::g8);
+        moveList.add(castlingMove);
+      }
+      if (castlingRights & GameState::BLACK_QUEENSIDE &&
+          board.getPieceOnSquare(Coord::d8) == Piece::PIECE_NONE &&
+          board.getPieceOnSquare(Coord::c8) == Piece::PIECE_NONE &&
+          !board.isSquareAttacked(Coord::d8, board.getOppositeColor(board.sideToMove)))
+      {
+        Move castlingMove = Move(Coord::e8, Coord::c8);
+        castlingMove.setFlags(Move::queenCastleFlag);
+        moveList.add(castlingMove);
+      }
+    }
+
+    if (board.sideToMove == Color::WHITE)
+    {
+      if (castlingRights & GameState::WHITE_KINGSIDE &&
+          board.getPieceOnSquare(Coord::f1) == Piece::PIECE_NONE &&
+          board.getPieceOnSquare(Coord::g1) == Piece::PIECE_NONE &&
+          !board.isSquareAttacked(Coord::f1, board.getOppositeColor(board.sideToMove)))
+      {
+        Move castlingMove = Move(Coord::e1, Coord::g1);
+        castlingMove.setFlags(Move::kingCastleFlag);
+        moveList.add(castlingMove);
+      }
+      if (castlingRights & GameState::WHITE_QUEENSIDE &&
+          board.getPieceOnSquare(Coord::d1) == Piece::PIECE_NONE &&
+          board.getPieceOnSquare(Coord::c1) == Piece::PIECE_NONE &&
+          !board.isSquareAttacked(Coord::d1, board.getOppositeColor(board.sideToMove)))
+      {
+        Move castlingMove = Move(Coord::e1, Coord::c1);
+        castlingMove.setFlags(Move::queenCastleFlag);
+        moveList.add(castlingMove);
       }
     }
   }
