@@ -16,6 +16,9 @@ namespace Chess
 
   void Board::parsePosition(const PositionInfo &position)
   {
+
+    sideToMove = position.isWhiteToMove ? Color::WHITE : Color::BLACK;
+    currentPly = position.fullMoveClock * 2 + (sideToMove == Color::BLACK ? 1 : 0);
     pieceOnSquare = position.squares;
     for (int sq = 0; sq < pieceOnSquare.size(); sq++)
     {
@@ -35,23 +38,20 @@ namespace Chess
 
     if (position.whiteCastleKingSide)
     {
-      currGameState().setCastlingRights(GameState::WHITE_KINGSIDE);
+      currGameState().setCastlingRights(currGameState().getCastlingRights() | GameState::WHITE_KINGSIDE);
     }
     if (position.whiteCastleQueenSide)
     {
-      currGameState().setCastlingRights(GameState::WHITE_QUEENSIDE);
+      currGameState().setCastlingRights(currGameState().getCastlingRights() | GameState::WHITE_QUEENSIDE);
     }
     if (position.blackCastleKingSide)
     {
-      currGameState().setCastlingRights(GameState::BLACK_KINGSIDE);
+      currGameState().setCastlingRights(currGameState().getCastlingRights() | GameState::BLACK_KINGSIDE);
     }
     if (position.blackCastleQueenSide)
     {
-      currGameState().setCastlingRights(GameState::BLACK_QUEENSIDE);
+      currGameState().setCastlingRights(currGameState().getCastlingRights() | GameState::BLACK_QUEENSIDE);
     }
-
-    sideToMove = position.isWhiteToMove ? Color::WHITE : Color::BLACK;
-    currentPly = position.fullMoveClock * 2 + (sideToMove == Color::BLACK ? 1 : 0);
   }
 
   bool Board::isSquareAttacked(const Coord square, const Color by) const

@@ -35,13 +35,17 @@ namespace Chess
     void handleCastling(const Move move, const Piece pieceMoved);
     void handlePawnMoves(const Move move);
 
+    // returns a read-write reference to the current gamestate
+    GameState &currGameState() { return allGameStates[currentPly]; }
+
   public:
     Board();
     ~Board();
 
     Color sideToMove = Color::WHITE;
 
-    GameState &currGameState() { return allGameStates[currentPly]; }
+    // returs a read reference to the current gamestate
+    const GameState &currGameState() const { return allGameStates[currentPly]; }
 
     // the main makeMove function. This functio assumes the move it gets is legal, and plays it on the board
     void makeMove(const Move move);
@@ -51,7 +55,7 @@ namespace Chess
 
     void parsePosition(const PositionInfo &position);
 
-    bool isWhiteToMove()
+    bool isWhiteToMove() const
     {
       return (sideToMove == Color::WHITE);
     }

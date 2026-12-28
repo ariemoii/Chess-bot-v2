@@ -113,25 +113,25 @@ namespace Chess
     // we moved the black king
     if (pieceMoved == Piece::BLACK_KING)
     {
-      allGameStates[currentPly].setCastlingRights(rights & ~GameState::BLACK_KINGSIDE & ~GameState::BLACK_QUEENSIDE);
+      allGameStates[currentPly + 1].setCastlingRights(rights & ~GameState::BLACK_KINGSIDE & ~GameState::BLACK_QUEENSIDE);
     }
 
     // we moved the white king
     if (pieceMoved == Piece::WHITE_KING)
     {
-      allGameStates[currentPly].setCastlingRights(rights & ~GameState::WHITE_KINGSIDE & ~GameState::WHITE_QUEENSIDE);
+      allGameStates[currentPly + 1].setCastlingRights(rights & ~GameState::WHITE_KINGSIDE & ~GameState::WHITE_QUEENSIDE);
     }
 
     // we moved or taken kingside rook
     if (move.getStartSquare() == kingSideRookSq || move.getToSquare() == kingSideRookSq)
     {
-      allGameStates[currentPly].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_KINGSIDE : GameState::BLACK_KINGSIDE));
+      allGameStates[currentPly + 1].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_KINGSIDE : GameState::BLACK_KINGSIDE));
     }
 
     // we moved or taken queenside rook
     if (move.getStartSquare() == queenSideRookSq || move.getToSquare() == queenSideRookSq)
     {
-      allGameStates[currentPly].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_QUEENSIDE : GameState::BLACK_QUEENSIDE));
+      allGameStates[currentPly + 1].setCastlingRights(rights & ~(sideToMove == Color::WHITE ? GameState::WHITE_QUEENSIDE : GameState::BLACK_QUEENSIDE));
     }
 
     // we have castled kingside
