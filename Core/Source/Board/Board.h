@@ -4,10 +4,10 @@
 #include "general.h"
 #include "Board/Coord.h"
 #include "Board/Piece.h"
-#include "Helpers/FenUtil.h"
 #include "Board/Move.h"
 #include "Board/Color.h"
 #include "Board/GameState.h"
+#include "Helpers/Position.h"
 
 #include <array>
 
@@ -26,6 +26,9 @@ namespace Chess
 
     // half-move clock
     int currentPly = 0;
+
+    // TODO: update this accordingly
+    int plySincePawnPushOrCapture = 0;
 
     Coord epSquare = Coord::NO_SQUARE;
 
@@ -147,6 +150,8 @@ namespace Chess
         blackKingSquare = newSquare;
       }
     }
+
+    const PositionInfo makePosFromBoard() const;
   };
 
 }

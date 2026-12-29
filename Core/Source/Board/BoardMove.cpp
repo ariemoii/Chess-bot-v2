@@ -10,14 +10,12 @@ namespace Chess
   // handle caslting rights, en passant, everything in between.
   void Board::makeMove(const Move move)
   {
-    // allGameStates[currentPly + 1] = allGameStates[currentPly];
+    allGameStates[currentPly + 1] = allGameStates[currentPly];
     const Piece pieceOnFromSquare = pieceOnSquare[move.getStartSquare()];
     const Piece pieceOnToSquare = pieceOnSquare[move.getToSquare()];
     removePiece(pieceOnToSquare, move.getToSquare());
     removePiece(pieceOnFromSquare, move.getStartSquare());
     addPiece(pieceOnFromSquare, move.getToSquare());
-    pieceOnSquare[move.getStartSquare()] = Piece::PIECE_NONE;
-    pieceOnSquare[move.getToSquare()] = pieceOnFromSquare;
     allGameStates[currentPly].setCapturedPiece(pieceOnToSquare);
 
     allGameStates[currentPly].playedMove = move;
@@ -58,9 +56,6 @@ namespace Chess
     removePiece(pieceOnFromSquare, lastMove.getToSquare());
     addPiece(pieceOnFromSquare, lastMove.getStartSquare());
     addPiece(capturedPiece, lastMove.getToSquare());
-
-    pieceOnSquare[lastMove.getStartSquare()] = pieceOnFromSquare;
-    pieceOnSquare[lastMove.getToSquare()] = capturedPiece;
 
     // if promoted, place pawn back instead of promoted piece
     if (lastMove.isPromotionMove())
@@ -156,11 +151,11 @@ namespace Chess
     if (move.getFlags() == Move::isPawnTwoSquareFlag)
     {
       // we've created an en passant oppertunity
-      allGameStates[currentPly].setEPSquare(squareBehindPawn);
+      allGameStates[currentPly + 1].setEPSquare(squareBehindPawn);
     }
     else
     {
-      allGameStates[currentPly].setEPSquare(Coord::NO_SQUARE);
+      allGameStates[currentPly + 1].setEPSquare(Coord::NO_SQUARE);
     }
 
     if (move.getFlags() == Move::enPassantFlag)

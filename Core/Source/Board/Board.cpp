@@ -2,6 +2,7 @@
 #include "Board/Move.h"
 #include "Board/Piece.h"
 #include "Helpers/FenUtil.h"
+#include "Helpers/Position.h"
 #include "Attacks/Attacks.h"
 #include "general.h"
 
@@ -18,7 +19,8 @@ namespace Chess
   {
 
     sideToMove = position.isWhiteToMove ? Color::WHITE : Color::BLACK;
-    currentPly = position.fullMoveClock * 2 + (sideToMove == Color::BLACK ? 1 : 0);
+    currentPly = position.fullMoveClock * 2 - (sideToMove == Color::WHITE ? 1 : 0);
+    plySincePawnPushOrCapture = position.halfMovesSincePawnPushOrPieceCapture;
     pieceOnSquare = position.squares;
     for (int sq = 0; sq < pieceOnSquare.size(); sq++)
     {
@@ -140,5 +142,20 @@ namespace Chess
     }
 
     std::cout << "  a b c d e f g h\n";
+  }
+
+  const PositionInfo Board::makePosFromBoard() const
+  {
+    PositionInfo p;
+    p.squares = pieceOnSquare;
+    uint32_t rights = currGameState().getCastlingRights();
+    p.blackCastleKingSide = rights & GameState::BLACK_KINGSIDE;
+    p.blackCastleQueenSide = rights & GameState::BLACK_QUEENSIDE;
+    p.whiteCastleKingSide = rights & GameState::WHITE_KINGSIDE;
+    p.whiteCastleQueenSide = rights & GameState::WHITE_QUEENSIDE;
+    p.enPassantSquare = currGameState().getEPSquare();
+    p.halfMovesSincePawnPushOrPieceCapture = plySincePawnPushOrCapture;
+    p.isWhiteToMove = isWhiteToMove();
+    return p;
   }
 }

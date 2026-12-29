@@ -75,11 +75,20 @@ int main(int argc, char *argv[])
   Attacks::initialize();
   PositionInfo p = parseFen();
   board.parsePosition(p);
-  // board.makeMove(Move(Coord::d2, Coord::d3));
+  // board.makeMove(Move(Coord::b1, Coord::a3));
+
+  // board.prettyPrint();
+  // int before = runPerft(3, 3);
+
+  // board.prettyPrint();
+
   // board.makeMove(Move(Coord::b7, Coord::b5, Move::isPawnTwoSquareFlag));
-  // board.makeMove(Move(Coord::e1, Coord::d2));
-  // board.makeMove(Move(Coord::b5, Coord::b4));
-  board.prettyPrint();
+  // board.unmakeLastMove();
+
+  // int after = runPerft(3, 3);
+
+  // std::cout << "Before: " << before << '\n';
+  //  std::cout << "After: " << after << '\n';
   auto start = std::chrono::high_resolution_clock::now();
   int depth = readDepth(argc, argv);
   int numPos = runPerft(depth, depth);
